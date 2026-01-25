@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/dashboard")
+@RequestMapping("/admin")
 public class AdminController {
     @GetMapping("/")
     public String dashboard(){

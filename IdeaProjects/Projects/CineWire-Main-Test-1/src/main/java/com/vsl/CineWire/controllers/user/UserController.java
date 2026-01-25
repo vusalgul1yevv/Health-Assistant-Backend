@@ -40,6 +40,7 @@ public class UserController {
 
     @GetMapping("/movie/{id}/trailer")
     public String getMovieTrailer(@PathVariable Long id, Model model) {
+        movieService.incrementViewCount(id);
         MovieDTO movie = movieService.getMovieTrailer(id);
         model.addAttribute("movie", movie);
         return "front/user/trailer";

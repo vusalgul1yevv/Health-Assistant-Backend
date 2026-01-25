@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.context.SecurityContextHolder;
+import java.util.Set;
+
 @Controller
 public class AuthController {
 
@@ -26,13 +32,38 @@ public class AuthController {
 
     @GetMapping("/login")
     public String loginPage() {
-        return "front/guest/login"; // templates/front/guest/login.html
+        if (isAuthenticated()) {
+            return redirectBasedOnRole();
+        }
+        return "front/guest/login";
     }
 
     @GetMapping("/register")
     public String registerPage(Model model) {
+        if (isAuthenticated()) {
+            return redirectBasedOnRole();
+        }
         model.addAttribute("user", new User());
-        return "front/guest/register"; // templates/front/guest/register.html
+        return "front/guest/register";
+    }
+
+    private boolean isAuthenticated() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null 
+                && authentication.isAuthenticated() 
+                && !(authentication instanceof AnonymousAuthenticationToken);
+    }
+
+    private String redirectBasedOnRole() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Set<String> roles = AuthorityUtils.authorityListToSet(authentication.getAuthorities());
+        
+        if (roles.contains("ROLE_ADMIN")) {
+            return "redirect:/admin/";
+        } else if (roles.contains("ROLE_USER")) {
+            return "redirect:/user/";
+        }
+        return "redirect:/";
     }
 
     @PostMapping("/auth/send-otp")

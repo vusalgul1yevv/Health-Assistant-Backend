@@ -8,6 +8,7 @@ import com.vsl.CineWire.services.MovieService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,6 +20,12 @@ public class MovieServiceImpl implements MovieService {
     private final MovieRepository movieRepository;
     private final com.vsl.CineWire.repositories.ScreeningRepository screeningRepository;
     private final ModelMapper modelMapper;
+    private final RedisTemplate<String, Object> redisTemplate;
+    
+    // Keys match those in MovieReactionServiceImpl
+    private static final String KEY_PREFIX = "movie:";
+    private static final String KEY_LIKES = ":likes";
+    private static final String KEY_DISLIKES = ":dislikes";
 
     @Override
     public List<com.vsl.CineWire.entities.Screening> getMovieScreenings(Long movieId) {
@@ -29,7 +36,7 @@ public class MovieServiceImpl implements MovieService {
     public List<MovieDTO> getNowShowingMovies() {
         return movieRepository.findByNowShowingTrueOrStatusOrderByReleaseDateDesc(MovieStatus.NOW_SHOWING)
                 .stream()
-                .map(movie -> modelMapper.map(movie, MovieDTO.class))
+                .map(this::mapToDtoWithRedisCounts)
                 .collect(Collectors.toList());
     }
 
@@ -39,11 +46,16 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
+    public void incrementViewCount(Long movieId) {
+        movieRepository.incrementViewCount(movieId);
+    }
+
+    @Override
     public MovieDTO getMovieTrailer(Long movieTrailerId) {
         Movie movieTrailer = movieRepository
                 .findById(movieTrailerId)
                 .orElseThrow(() -> new RuntimeException("Movie not found"));
-        MovieDTO movieDTO = modelMapper.map(movieTrailer, MovieDTO.class);
+        MovieDTO movieDTO = mapToDtoWithRedisCounts(movieTrailer);
 
         // Construct embed URL
         String videoId = movieTrailer.getTrailerYoutubeId();
@@ -77,6 +89,30 @@ public class MovieServiceImpl implements MovieService {
         return movieDTO;
     }
 
+    private MovieDTO mapToDtoWithRedisCounts(Movie movie) {
+        MovieDTO dto = modelMapper.map(movie, MovieDTO.class);
+        dto.setViewCount(movie.getViewCount());
+        
+        try {
+            String likeKey = KEY_PREFIX + movie.getId() + KEY_LIKES;
+            // Redis is Truth for reads if key exists
+            Object cachedLikes = redisTemplate.opsForValue().get(likeKey);
+            if (cachedLikes != null) {
+                dto.setLikeCount(Integer.parseInt(cachedLikes.toString()));
+            }
+
+            String dislikeKey = KEY_PREFIX + movie.getId() + KEY_DISLIKES;
+            Object cachedDislikes = redisTemplate.opsForValue().get(dislikeKey);
+            if (cachedDislikes != null) {
+                dto.setDislikeCount(Integer.parseInt(cachedDislikes.toString()));
+            }
+        } catch (Exception e) {
+            // Fallback to DB value (already mapped)
+        }
+        
+        return dto;
+    }
+
     @Override
     public String getTrailerEmbedUrl(Long movieId) {
         Movie movie = movieRepository
@@ -96,32 +132,3 @@ public class MovieServiceImpl implements MovieService {
     }
 }
 
-// @Override
-// public List<MovieDTO> showAllMovies() {
-// return movieRepository.findAll().stream()
-// .map(movie -> modelMapper.map(movie, MovieDTO.class))
-// .collect(Collectors.toList());
-// }
-
-// @Override
-// public void createMovie(com.vsl.CineWire.dtos.movie.MovieCreateDTO
-// movieCreateDTO) {
-// com.vsl.CineWire.entities.Movie movie = modelMapper.map(movieCreateDTO,
-// com.vsl.CineWire.entities.Movie.class);
-// // Default status if not mapped or logic to derive it
-// if (movie.getStatus() == null) {
-// movie.setStatus(com.vsl.CineWire.entities.enums.MovieStatus.COMING_SOON);
-// }
-// movieRepository.save(movie);
-// }
-//
-// @Override
-// public void updateMovie(Long id, com.vsl.CineWire.dtos.movie.MovieUpdateDTO
-// movieUpdateDTO) {
-// com.vsl.CineWire.entities.Movie movie = movieRepository.findById(id)
-// .orElseThrow(() -> new RuntimeException("Movie not found with id: " + id));
-//
-// modelMapper.map(movieUpdateDTO, movie);
-// movieRepository.save(movie);
-// }
-//

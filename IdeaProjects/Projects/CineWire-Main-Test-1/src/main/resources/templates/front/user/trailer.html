@@ -3,13 +3,6 @@
     layout:decorate="~{front/user/layout}">
 
 <head>
-<<<<<<< HEAD
-    <title>Trailer - CineWire</title>
-    <!-- Trailer CSS -->
-    <link rel="stylesheet" href="/front/css/trailer.css">
-    <!-- Ticket CSS -->
-    <link rel="stylesheet" href="/front/css/ticket.css">
-=======
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trailer - CineWire</title>
@@ -26,15 +19,10 @@
             background-color: var(--background-dark);
         }
     </style>
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
 </head>
 
 <body>
     <div layout:fragment="content">
-<<<<<<< HEAD
-
-=======
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
         <!-- Trailer Content -->
         <section id="trailerPage" class="trailer-page">
             <div class="container trailer-container">
@@ -44,11 +32,7 @@
                         <div class="video-wrapper">
                             <!-- Header Overlay -->
                             <div class="video-header-overlay">
-<<<<<<< HEAD
-                                <a class="video-close-btn" href="index.html">
-=======
-                                <a class="video-close-btn" th:href="@{/user}">
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                                <a class="video-close-btn" th:href="@{/user/}">
                                     <i class="bi bi-x-lg"></i> Close
                                 </a>
                                 <button class="video-share-btn">
@@ -57,38 +41,26 @@
                             </div>
 
                             <!-- YouTube Iframe -->
-<<<<<<< HEAD
-                            <iframe id="trailerFrame" class="video-iframe" src="" title="YouTube video player"
-                                frameborder="0"
-=======
-                            <iframe id="trailerFrame" class="video-iframe" th:src="${movie.trailerEmbedUrl}"
+                            <iframe id="trailerFrame" class="video-iframe" 
+                                th:if="${movie != null and movie.trailerEmbedUrl != null}"
+                                th:src="${movie.trailerEmbedUrl}" 
                                 title="YouTube video player" frameborder="0"
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen>
                             </iframe>
+                            <!-- Fallback if no video -->
+                            <div th:if="${movie == null or movie.trailerEmbedUrl == null}" class="video-iframe d-flex align-items-center justify-content-center text-white">
+                                <p>Video not available</p>
+                            </div>
                         </div>
 
                         <!-- Interactions Row -->
                         <div class="video-interactions-row">
-<<<<<<< HEAD
-                            <button class="interact-btn buy-ticket">
-                                <i class="bi bi-ticket-perforated-fill ticket-icon"></i>
-                                <span>Buy Ticket</span>
-                                <i class="bi bi-plus-lg plus-icon"></i>
-                            </button>
-                            <button class="interact-btn rate-btn">
-                                <i class="bi bi-star"></i>
-                                <span>Rate</span>
-                                <i class="bi bi-plus-lg plus-icon"></i>
-                            </button>
-=======
                             <a th:href="@{/user/movie/{id}/ticket(id=${movie.id})}" class="interact-btn buy-ticket">
                                 <i class="bi bi-ticket-perforated-fill ticket-icon"></i>
                                 <span>Buy Ticket</span>
                                 <i class="bi bi-plus-lg plus-icon"></i>
                             </a>
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
                             <button class="interact-btn comments">
                                 <i class="bi bi-chat-left-text-fill"></i>
                                 <span>Comments</span>
@@ -97,16 +69,16 @@
                             <div class="like-dislike-group">
                                 <button class="like-btn">
                                     <i class="bi bi-hand-thumbs-up"></i>
-<<<<<<< HEAD
-                                    <span class="like-count">7.6K</span>
-=======
                                     <span class="like-count" th:text="${movie.likeCount}">7.6K</span>
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
                                 </button>
                                 <div class="divider"></div>
                                 <button class="dislike-btn">
                                     <i class="bi bi-hand-thumbs-down"></i>
                                 </button>
+                            </div>
+                            <div class="view-count-badge">
+                                <i class="bi bi-eye-fill"></i>
+                                <span th:text="${movie.viewCount} + ' views'">1.2K views</span>
                             </div>
                         </div>
                     </div>
@@ -115,17 +87,6 @@
                     <div class="trailer-sidebar-side">
                         <div class="sidebar-header-row">
                             <div class="sidebar-poster-wrap">
-<<<<<<< HEAD
-                                <img id="trailerPoster" src="" alt="Poster">
-                                <button class="sidebar-plus-btn"><i class="bi bi-plus-lg"></i></button>
-                            </div>
-                            <div class="sidebar-text-info">
-                                <h2 id="trailerTitle">Movie Title (Year)</h2>
-                                <p id="trailerGenres">Genre</p>
-                                <div class="sidebar-imdb-rating">
-                                    <i class="bi bi-star-fill"></i>
-                                    <span id="trailerImdbRating">8.5</span>
-=======
                                 <img id="trailerPoster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
                                 <button class="sidebar-plus-btn"><i class="bi bi-plus-lg"></i></button>
                             </div>
@@ -139,7 +100,6 @@
                                 <div class="sidebar-imdb-rating">
                                     <i class="bi bi-star-fill"></i>
                                     <span id="trailerImdbRating" th:text="${movie.imdbRating}">8.5</span>
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
                                 </div>
                             </div>
                             <button class="sidebar-arrow-icon"><i class="bi bi-chevron-right"></i></button>
@@ -147,246 +107,15 @@
                         <hr class="sidebar-line">
                         <div class="sidebar-description-area">
                             <h3>Official Teaser</h3>
-<<<<<<< HEAD
-                            <p id="trailerDescription">Description...</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ticket Purchase Modal -->
-        <div class="ticket-modal-overlay" id="ticketModal">
-            <div class="ticket-modal">
-                <!-- Close Button -->
-                <button class="ticket-modal-close" onclick="closeTicketModal()">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-
-                <!-- Left Side - Movie Information -->
-                <div class="ticket-modal-left">
-                    <div class="ticket-movie-poster">
-                        <img id="ticketPoster" src="" alt="Movie Poster">
-                    </div>
-                    <div class="ticket-movie-info">
-                        <h2 id="ticketMovieTitle"></h2>
-                        <div class="ticket-movie-meta">
-                            <span><i class="bi bi-tag-fill" style="color: #e50914;"></i> <span
-                                    id="ticketGenre"></span></span>
-                            <span class="separator">.</span>
-                            <span><i class="bi bi-calendar-event-fill" style="color: #e50914;"></i> <span
-                                    id="ticketYear"></span></span>
-                            <span class="separator">.</span>
-                            <span><i class="bi bi-star-fill" style="color: #fbbc04;"></i> <span
-                                    id="ticketRating"></span></span>
-                            <span class="separator">.</span>
-                            <span><i class="bi bi-clock-fill" style="color: #e50914;"></i> <span
-                                    id="ticketDuration"></span></span>
-                        </div>
-                        <div class="ticket-movie-description" id="ticketDescription">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Side - Booking Interface -->
-                <div class="ticket-modal-right">
-                    <!-- Step 1: Selection (Date, Time, Cinema) -->
-                    <div id="selectionStep">
-                        <!-- Date Selection -->
-                        <div class="booking-section">
-                            <h3 class="section-title"><i class="bi bi-calendar-check-fill" style="color: #e50914;"></i>
-                                Select Date</h3>
-                            <div class="date-selector" id="dateSelector">
-                                <!-- Dates will be dynamically generated -->
-                            </div>
-                        </div>
-
-                        <!-- Time Selection -->
-                        <div class="booking-section">
-                            <h3 class="section-title"><i class="bi bi-clock-fill" style="color: #e50914;"></i> Showtime
-                            </h3>
-                            <div class="time-selector" id="timeSelector">
-                                <!-- Times will be dynamically generated -->
-                            </div>
-                        </div>
-
-                        <!-- Cinema Selection -->
-                        <div class="booking-section">
-                            <h3 class="section-title"><i class="bi bi-geo-alt-fill" style="color: #e50914;"></i> Select
-                                Cinema</h3>
-                            <div class="cinema-selector" id="cinemaSelector">
-                                <!-- Cinemas will be dynamically generated -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 2: Seat Selection -->
-                    <div id="seatStep" style="display: none;">
-                        <div class="booking-section">
-                            <h3 class="section-title"><i class="bi bi-grid-3x3-gap-fill" style="color: #e50914;"></i>
-                                Select Seat</h3>
-                            <div class="seat-selection-container">
-                                <div class="screen-label">
-                                    <div class="screen-label-text">SCREEN</div>
-                                    <div class="screen-line"></div>
-                                </div>
-
-                                <div class="seat-map-wrapper">
-                                    <div class="seat-map" id="seatMap">
-                                        <!-- Seats will be dynamically generated -->
-                                    </div>
-                                </div>
-
-                                <div class="seat-legend">
-                                    <div class="legend-item">
-                                        <div class="legend-seat available"></div>
-                                        <span>Available</span>
-                                    </div>
-                                    <div class="legend-item">
-                                        <div class="legend-seat selected"></div>
-                                        <span>Selected</span>
-                                    </div>
-                                    <div class="legend-item">
-                                        <div class="legend-seat taken"></div>
-                                        <span>Taken</span>
-                                    </div>
-                                    <div class="legend-item">
-                                        <div class="legend-seat vip"></div>
-                                        <span>VIP</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Booking Summary Card -->
-                    <div class="booking-summary-card">
-                        <div class="summary-header">
-                            <h4>Order Summary</h4>
-                        </div>
-
-                        <div class="summary-content">
-                            <div class="summary-row">
-                                <span class="label">Date:</span>
-                                <span class="value" id="summaryDate">-</span>
-                            </div>
-                            <div class="summary-row">
-                                <span class="label">Time:</span>
-                                <span class="value" id="summaryTime">-</span>
-                            </div>
-                            <div class="summary-row">
-                                <span class="label">Cinema:</span>
-                                <span class="value" id="summaryCinema">-</span>
-                            </div>
-                            <div class="summary-row">
-                                <span class="label">Seat:</span>
-                                <span class="value" id="summarySeats">-</span>
-                            </div>
-
-                            <hr class="summary-divider">
-
-                            <div class="total-row">
-                                <span class="total-label">CƏMİ:</span>
-                                <div class="total-amount-wrapper">
-                                    <span id="totalPrice" class="total-amount">0</span>
-                                    <span class="currency">₼</span>
-                                </div>
-                            </div>
-
-                            <button class="btn-purchase" id="purchaseBtn" disabled onclick="completePurchase()">
-                                <i class="bi bi-ticket-perforated-fill"></i>
-                                BUY TICKET
-=======
                             <p id="trailerDescription" th:text="${movie.description}">Description...</p>
                             <button class="sidebar-rate-btn" id="rateMovieBtn">
                                 <i class="bi bi-star"></i>
                                 <span>Rate Movie</span>
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
-<<<<<<< HEAD
-        </div>
-
-        <!-- Minimal JS for URL param parsing (will be replaced by Thymeleaf) -->
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const urlParams = new URLSearchParams(window.location.search);
-                const videoId = urlParams.get('v');
-                const poster = urlParams.get('poster');
-                const title = urlParams.get('title');
-                const year = urlParams.get('year');
-                const genre = urlParams.get('genre');
-                const likes = urlParams.get('likes');
-
-                if (videoId) {
-                    document.getElementById('trailerFrame').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-                }
-                if (poster) {
-                    document.getElementById('trailerPoster').src = decodeURIComponent(poster);
-                }
-                if (title) {
-                    document.getElementById('trailerTitle').textContent = year ? `${decodeURIComponent(title)} (${year})` : decodeURIComponent(title);
-                }
-                if (genre) {
-                    document.getElementById('trailerGenres').textContent = decodeURIComponent(genre);
-                }
-                if (likes) {
-                    const likeCountElement = document.querySelector('.like-count');
-                    if (likeCountElement) {
-                        likeCountElement.textContent = decodeURIComponent(likes);
-                    }
-                }
-            });
-        </script>
-
-
-
-        <!-- Ticket Modal JS -->
-        <script src="/front/js/ticket.js"></script>
-        <script>
-            // Init logic for trailer page
-            document.addEventListener('DOMContentLoaded', () => {
-                const urlParams = new URLSearchParams(window.location.search);
-                const movieTitle = urlParams.get('title');
-                const posterUrl = urlParams.get('poster');
-
-                if (movieTitle) {
-                    loadTrailerData(movieTitle, posterUrl);
-                }
-
-                // Connect Buy Ticket button to modal
-                const buyTicketBtn = document.querySelector('.interact-btn.buy-ticket');
-                if (buyTicketBtn) {
-                    buyTicketBtn.addEventListener('click', () => {
-                        const movieData = {
-                            title: decodeURIComponent(urlParams.get('title') || 'Film'),
-                            poster: decodeURIComponent(urlParams.get('poster') || ''),
-                            genre: decodeURIComponent(urlParams.get('genre') || 'Janr'),
-                            year: urlParams.get('year') || '2024',
-                            rating: '8.5',
-                            duration: '120',
-                            description: document.getElementById('trailerDescription').textContent,
-                            videoId: urlParams.get('v') || ''
-                        };
-                        openTicketModal(movieData);
-                    });
-                }
-
-                // Redirect other interaction buttons to Sign In
-                const interactionButtons = document.querySelectorAll('.rate-btn, .comments, .like-btn, .dislike-btn, .sidebar-plus-btn');
-                interactionButtons.forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        redirectToSignIn();
-                    });
-                });
-            });
-        </script>
-    </div>
-=======
         </section>
     </div>
 
@@ -401,17 +130,6 @@
     <script>
         // Init logic for trailer page
         document.addEventListener('DOMContentLoaded', () => {
-            // Redirect interaction buttons to Sign In - DISABLED FOR USER
-            /*
-            const interactionButtons = document.querySelectorAll('.comments, .like-btn, .dislike-btn, .sidebar-plus-btn');
-            interactionButtons.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    // redirectToSignIn();
-                });
-            });
-            */
-
             // Rate Button Logic (Demo)
             const rateBtn = document.getElementById('rateMovieBtn');
             if (rateBtn) {
@@ -452,7 +170,6 @@
             window.addEventListener('resize', syncSidebarHeight);
         });
     </script>
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
 </body>
 
 </html>

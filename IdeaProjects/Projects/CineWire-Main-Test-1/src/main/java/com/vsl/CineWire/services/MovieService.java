@@ -12,6 +12,8 @@ public interface MovieService {
 
     MovieDTO getMovieTrailer(Long movieTrailerId);
 
+    void incrementViewCount(Long movieId);
+
     String getTrailerEmbedUrl(Long movieId);
 
     List<com.vsl.CineWire.entities.Screening> getMovieScreenings(Long movieId);

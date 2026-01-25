@@ -31,17 +31,16 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item">
-                        <a class="nav-link active" th:href="@{/#home}">Home</a>
+                        <a class="nav-link active" th:href="@{/}">Home</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" th:href="@{/#coupons}">Coupons</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/#games}" onclick="redirectToSignIn(); return false;">Games</a>
+                        <a class="nav-link" th:href="@{/#games}">Games</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/#watchlist}"
-                            onclick="redirectToSignIn(); return false;">Watchlist</a>
+                        <a class="nav-link" th:href="@{/#watchlist}">Watchlist</a>
                     </li>
                     <li class="nav-item ms-3">
                         <a th:href="@{/login}" class="btn btn-primary btn-signin">Sign In</a>
@@ -69,7 +68,7 @@
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5 class="footer-title">Quick Links</h5>
                     <ul class="footer-links">
-                        <li><a th:href="@{/#home}">Home</a></li>
+                        <li><a th:href="@{/}">Home</a></li>
                         <li><a th:href="@{/#coupons}">Coupons</a></li>
                         <li><a th:href="@{/#games}">Games</a></li>
                         <li><a th:href="@{/#watchlist}">Watchlist</a></li>

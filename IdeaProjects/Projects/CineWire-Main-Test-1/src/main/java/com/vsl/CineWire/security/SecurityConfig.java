@@ -11,55 +11,72 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+    private final CustomAuthenticationSuccessHandler successHandler;
+    private final CustomAccessDeniedHandler accessDeniedHandler;
 
-        @Bean
-        public PasswordEncoder passwordEncoder() {
-                return new BCryptPasswordEncoder();
-        }
+    public SecurityConfig(CustomAuthenticationSuccessHandler successHandler, CustomAccessDeniedHandler accessDeniedHandler) {
+        this.successHandler = successHandler;
+        this.accessDeniedHandler = accessDeniedHandler;
+    }
 
-        @Bean
-        public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
-                http
-                                .csrf(csrf -> csrf.disable())
-                                .authorizeHttpRequests(auth -> auth
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth
 
-                                                // 🔓 Public / guest
-                                                .requestMatchers(
-                                                                "/",
-                                                                "/login",
-                                                                "/register",
-                                                                "/auth/send-otp",
-                                                                "/front/guest/**", // allow all guest
-                                                                                   // templates/fragments if any
-                                                                "/front/css/**", // specific css path
-                                                                "/front/js/**", // specific js path
-                                                                "/css/**", // general css
-                                                                "/js/**", // general js
-                                                                "/images/**",
-                                                                "/assets/**")
-                                                .permitAll()
+                        // 🔓 Public Resources (CSS, JS, Images) - Always Open
+                        .requestMatchers(
+                                "/front/css/**",
+                                "/front/js/**",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/assets/**",
+                                "/webjars/**")
+                        .permitAll()
 
-                                                // 👤 USER → USER + ADMIN girə bilər
-                                                .requestMatchers("/user/**")
-                                                .hasAnyRole("USER", "ADMIN")
+                        // � Public Pages (Guest & Logic handled in Controller)
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/register",
+                                "/auth/**",
+                                "/front/guest/**",
+                                "/front/guest/movie/**")
+                        .permitAll()
 
-                                                // 👑 ADMIN → yalnız ADMIN
-                                                .requestMatchers("/admin/**")
-                                                .hasRole("ADMIN")
+                        // 👑 ADMIN → Only ADMIN
+                        .requestMatchers("/admin/**")
+                        .hasRole("ADMIN")
 
-                                                // ❗ digərləri auth olsun
-                                                .anyRequest().authenticated())
+                        // 👤 USER → USER + ADMIN (Admin can view user pages)
+                        .requestMatchers("/user/**")
+                        .hasAnyRole("USER", "ADMIN")
 
-                                .formLogin(form -> form
-                                                .loginPage("/login")
-                                                .defaultSuccessUrl("/user/dashboard", false)
-                                                .permitAll())
+                        // ❗ Others must be authenticated
+                        .anyRequest().authenticated())
 
-                                .logout(logout -> logout
-                                                .logoutSuccessUrl("/login?logout")
-                                                .permitAll());
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .successHandler(successHandler) // Custom Success Handler
+                        .permitAll())
 
-                return http.build();
-        }
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/") // Redirect to guest home after logout
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll())
+
+                .exceptionHandling(ex -> ex
+                        .accessDeniedHandler(accessDeniedHandler)); // Handle 403 for logged-in users visiting guest pages
+
+        return http.build();
+    }
 }

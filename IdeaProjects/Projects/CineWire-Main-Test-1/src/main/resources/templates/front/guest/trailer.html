@@ -62,15 +62,50 @@
                                 <i class="bi bi-plus-lg plus-icon"></i>
                             </button>
                             <div class="like-dislike-group">
-                                <button class="like-btn">
+                                <!-- Authenticated: LIKE Form -->
+                                <form th:if="${#authorization.expression('isAuthenticated()')}"
+                                      th:action="@{/front/guest/movie/{id}/reaction(id=${movie.id})}"
+                                      method="post" style="display:flex; align-items:center;">
+                                    <input type="hidden" name="type" value="LIKE"/>
+                                    <button type="submit" class="like-btn auth-action"
+                                            th:classappend="${userReaction != null and userReaction.name() == 'LIKE'} ? 'active' : ''">
+                                        <i class="bi" th:classappend="${userReaction != null and userReaction.name() == 'LIKE'} ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'"></i>
+                                        <span class="like-count" th:text="${movie.likeCount}">7.6K</span>
+                                    </button>
+                                </form>
+
+                                <!-- Guest: LIKE Button -->
+                                <button th:unless="${#authorization.expression('isAuthenticated()')}" class="like-btn guest-interaction">
                                     <i class="bi bi-hand-thumbs-up"></i>
                                     <span class="like-count" th:text="${movie.likeCount}">7.6K</span>
                                 </button>
+
                                 <div class="divider"></div>
-                                <button class="dislike-btn">
+
+                                <!-- Authenticated: DISLIKE Form -->
+                                <form th:if="${#authorization.expression('isAuthenticated()')}"
+                                      th:action="@{/front/guest/movie/{id}/reaction(id=${movie.id})}"
+                                      method="post" style="display:flex; align-items:center;">
+                                    <input type="hidden" name="type" value="DISLIKE"/>
+                                    <button type="submit" class="dislike-btn auth-action"
+                                            th:classappend="${userReaction != null and userReaction.name() == 'DISLIKE'} ? 'active' : ''">
+                                        <i class="bi" th:classappend="${userReaction != null and userReaction.name() == 'DISLIKE'} ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down'"></i>
+                                    </button>
+                                </form>
+
+                                <!-- Guest: DISLIKE Button -->
+                                <button th:unless="${#authorization.expression('isAuthenticated()')}" class="dislike-btn guest-interaction">
                                     <i class="bi bi-hand-thumbs-down"></i>
                                 </button>
                             </div>
+
+                            <!-- View Count -->
+                            <div class="view-count-badge">
+                                <i class="bi bi-eye-fill"></i>
+                                <span th:text="${movie.viewCount} + ' views'">1.2K views</span>
+                            </div>
+
+                            <div th:if="${error}" class="alert alert-danger mt-2" th:text="${error}"></div>
                         </div>
                     </div>
 
@@ -122,7 +157,7 @@
         // Init logic for trailer page
         document.addEventListener('DOMContentLoaded', () => {
             // Redirect interaction buttons to Sign In
-            const interactionButtons = document.querySelectorAll('.comments, .like-btn, .dislike-btn, .sidebar-plus-btn');
+            const interactionButtons = document.querySelectorAll('.comments, .guest-interaction, .sidebar-plus-btn');
             interactionButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();

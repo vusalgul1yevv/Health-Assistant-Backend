@@ -17,6 +17,7 @@ public class MovieDTO {
     private String backdropUrl;
     private Boolean nowShowing;
     private int likeCount;
+    private int dislikeCount;
     private long viewCount;
     private Double imdbRating;
     private String trailerEmbedUrl;

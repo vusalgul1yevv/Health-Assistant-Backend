@@ -98,6 +98,13 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeNavbar();
     initializeCouponSlider();
     initializeMovieSliders();
+    
+    // Explicitly update positions on load to ensure buttons are correct
+    setTimeout(() => {
+        updateMovieSliderPosition('current');
+        updateMovieSliderPosition('coming');
+        updateMovieSliderPosition('top');
+    }, 100);
 });
 
 function setNavbarHeightCssVar() {

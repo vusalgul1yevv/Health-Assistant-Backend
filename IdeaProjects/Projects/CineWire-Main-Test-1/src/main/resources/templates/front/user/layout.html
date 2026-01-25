@@ -21,7 +21,7 @@
     <!-- Header / Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
         <div class="container">
-            <a class="navbar-brand" th:href="@{/user}">
+            <a class="navbar-brand" th:href="@{/user/}">
                 <i class="bi bi-camera-reels-fill me-2"></i>
                 <span class="brand-text">CineWire</span>
             </a>
@@ -31,16 +31,16 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item">
-                        <a class="nav-link active" th:href="@{/#home}">Home</a>
+                        <a class="nav-link active" th:href="@{/user/}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/#coupons}">Coupons</a>
+                        <a class="nav-link" th:href="@{/user/#coupons}">Coupons</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/#games}">Games</a>
+                        <a class="nav-link" th:href="@{/user/#games}">Games</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/#watchlist}">Watchlist</a>
+                        <a class="nav-link" th:href="@{/user/#watchlist}">Watchlist</a>
                     </li>
                     <li class="nav-item ms-3">
                         <a th:href="@{/user/dashboard}" class="nav-link"><i class="bi bi-person-circle"
