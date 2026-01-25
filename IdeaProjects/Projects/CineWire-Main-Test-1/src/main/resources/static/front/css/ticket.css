@@ -1,0 +1,919 @@
+/* ============================================
+   TICKET PURCHASE MODAL - Dedicated Stylesheet
+   Modern Cinema Ticket Booking Interface
+   ============================================ */
+
+/* Modal Overlay & Container */
+.ticket-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: 20px;
+}
+
+.ticket-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ticket-modal {
+    background: rgba(10, 10, 10, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    max-width: 1200px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ticket-modal-overlay.active .ticket-modal {
+    transform: scale(1);
+}
+
+/* Close Button */
+.ticket-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.ticket-modal-close:hover {
+    background: rgba(229, 9, 20, 0.8);
+    border-color: rgba(229, 9, 20, 1);
+    transform: rotate(90deg);
+}
+
+/* Left Side - Movie Info */
+.ticket-modal-left {
+    flex: 0 0 40%;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(10, 10, 10, 0.95));
+    padding: 40px 30px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.ticket-movie-poster {
+    width: 50%;
+    margin: 0 auto;
+    aspect-ratio: 2/3;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    background: #000;
+    /* Dark background for contained images */
+}
+
+.ticket-movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ticket-movie-info h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.ticket-movie-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #b3b3b3;
+    font-size: 0.95rem;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.ticket-movie-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ticket-movie-meta .separator {
+    color: #666;
+}
+
+.ticket-movie-description {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* Right Side - Booking Interface */
+.ticket-modal-right {
+    flex: 1;
+    padding: 40px 30px;
+    overflow-y: auto;
+    background: rgba(15, 15, 15, 0.95);
+}
+
+/* Section Headers */
+/* Section Headers */
+.booking-section {
+    margin-bottom: 40px;
+}
+
+.booking-section h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-left: 4px solid #e50914;
+    padding-left: 12px;
+}
+
+.booking-section h3 i {
+    color: #e50914;
+    font-size: 1.1em;
+}
+
+/* Date Selection */
+.date-selector {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    scrollbar-width: thin;
+    padding-left: 5px;
+    /* Prevent chop on left scroll */
+}
+
+.date-selector::-webkit-scrollbar {
+    height: 4px;
+}
+
+.date-selector::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+}
+
+.date-selector::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 2px;
+}
+
+/* Horizontal Date Card Design */
+.date-card {
+    flex: 0 0 auto;
+    min-width: 140px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* Horizontal Layout */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.date-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.date-card.active {
+    background: linear-gradient(145deg, rgba(229, 9, 20, 0.15), rgba(0, 0, 0, 0.4));
+    border: 2px solid #e50914;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.25);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.date-card-day {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #999;
+    /* text-transform: uppercase; Optional */
+}
+
+.date-card.active .date-card-day {
+    color: #d1d1d1;
+}
+
+.date-card-date {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+    /* No margin needed in flex row with gap */
+    margin: 0;
+}
+
+.date-card-month {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #999;
+    /* text-transform: uppercase; Optional */
+}
+
+.date-card.active .date-card-month {
+    color: #d1d1d1;
+}
+
+/* Time Selection */
+.time-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 20px;
+}
+
+.time-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 90px;
+}
+
+.time-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.time-card.active {
+    background: #000;
+    border: 2px solid #e50914;
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+    transform: translateY(-3px);
+}
+
+.time-text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.time-card.active .time-text {
+    background: linear-gradient(180deg, rgba(229, 9, 20, 0.2) 0%, rgba(0, 0, 0, 0) 100%);
+    color: #e50914;
+}
+
+.price-text {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #b3b3b3;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.time-card.active .price-text {
+    background: #e50914;
+    color: #fff;
+}
+
+.time-card.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    filter: grayscale(1);
+    pointer-events: none;
+}
+
+/* Cinema Selection */
+.cinema-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.cinema-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+}
+
+.cinema-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.cinema-card.active {
+    border-color: #e50914;
+    background: rgba(229, 9, 20, 0.15);
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+    color: #e50914;
+}
+
+/* Language & Format Selection */
+.format-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.format-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all 0.2s ease;
+}
+
+.format-pill:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.format-pill.active {
+    border-color: #e50914;
+    background: rgba(229, 9, 20, 0.25);
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+/* Language & Format Selection */
+.language-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.language-pill {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.language-pill:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.language-pill.active {
+    border-color: #e50914;
+    background: #e50914;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+}
+
+/* Summary Details */
+.summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.summary-item .label {
+    color: #b3b3b3;
+}
+
+.summary-item .value {
+    color: #fff;
+    font-weight: 500;
+}
+
+/* Seat Selection */
+.seat-selection-container {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    padding: 25px 20px;
+}
+
+.screen-label {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.screen-label-text {
+    font-size: 0.85rem;
+    color: #666;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.screen-visual {
+    width: 70%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #333, transparent);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.seat-map {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+}
+
+.seat-row-label {
+    width: 25px;
+    text-align: center;
+    color: #666;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.seat {
+    width: 32px;
+    height: 32px;
+    background: #2a2a2a;
+    border: 2px solid #333;
+    border-radius: 6px 6px 2px 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.seat:hover:not(.taken):not(.selected) {
+    background: #3a3a3a;
+    border-color: #555;
+    transform: scale(1.1);
+}
+
+.seat.selected {
+    background: #e50914;
+    border-color: #ff0a1a;
+    animation: seatPulse 0.3s ease;
+}
+
+.seat.taken {
+    background: #1a1a1a;
+    border-color: #222;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.seat.vip {
+    background: #3d2f1f;
+    border-color: #f5c518;
+}
+
+.seat.vip.selected {
+    background: #f5c518;
+    border-color: #ffd700;
+}
+
+.seat-spacer {
+    width: 40px;
+}
+
+@keyframes seatPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Seat Legend */
+.seat-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #b3b3b3;
+}
+
+.legend-seat {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px 4px 2px 2px;
+    border: 2px solid;
+}
+
+.legend-seat.available {
+    background: #2a2a2a;
+    border-color: #333;
+}
+
+.legend-seat.selected {
+    background: #e50914;
+    border-color: #ff0a1a;
+}
+
+.legend-seat.taken {
+    background: #1a1a1a;
+    border-color: #222;
+    opacity: 0.5;
+}
+
+.legend-seat.vip {
+    background: #3d2f1f;
+    border-color: #f5c518;
+}
+
+/* Summary Card */
+.booking-summary {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 450px;
+}
+
+.booking-summary h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.selected-seats-list {
+    margin-bottom: 20px;
+}
+
+.selected-seat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: #b3b3b3;
+    font-size: 0.9rem;
+}
+
+.selected-seat-item i {
+    color: #e50914;
+}
+
+.price-breakdown {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    color: #b3b3b3;
+    font-size: 0.9rem;
+}
+
+.price-total {
+    border-top: 2px solid rgba(229, 9, 20, 0.3);
+    padding-top: 15px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-total-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.price-total-amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #e50914;
+}
+
+/* Purchase Button */
+.btn-purchase {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+}
+
+.btn-purchase:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.6);
+}
+
+.btn-purchase:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .ticket-modal {
+        flex-direction: column;
+        max-height: 95vh;
+    }
+
+    .ticket-modal-left {
+        flex: 0 0 auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        max-height: 300px;
+    }
+
+    .ticket-movie-poster {
+        max-width: 200px;
+        margin: 0 auto;
+    }
+
+    .seat {
+        width: 28px;
+        height: 28px;
+    }
+
+    .time-selector {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .ticket-modal {
+        margin: 10px;
+        border-radius: 12px;
+    }
+
+    .ticket-modal-left,
+    .ticket-modal-right {
+        padding: 25px 20px;
+    }
+
+    .seat {
+        width: 24px;
+        height: 24px;
+    }
+
+    .seat-row-label {
+        width: 20px;
+        font-size: 0.75rem;
+    }
+
+    .date-card {
+        width: 85px;
+    }
+
+    .booking-summary {
+        padding: 20px;
+    }
+}
+
+/* Success Modal Styles */
+.success-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.success-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-modal {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.success-modal-overlay.active .success-modal {
+    transform: scale(1);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+}
+
+.success-modal h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.success-modal p {
+    color: #b3b3b3;
+    margin-bottom: 30px;
+}
+
+.success-details {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.success-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #b3b3b3;
+}
+
+.success-item:last-child {
+    margin-bottom: 0;
+}
+
+.success-item strong {
+    color: #fff;
+    font-weight: 600;
+    text-align: right;
+}
+
+.success-item.total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.1rem;
+}
+
+.success-item.total strong {
+    color: #28a745;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-confirm {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-cancel {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #b3b3b3;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: point;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-cancel:hover {
+    background: rgba(229, 9, 20, 0.2);
+    border-color: #e50914;
+    color: #fff;
+    transform: translateY(-2px);
+}

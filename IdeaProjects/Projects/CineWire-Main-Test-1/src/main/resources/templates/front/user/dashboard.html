@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/user/layout}">
+
+<head>
+    <title>User Dashboard - CineWire</title>
+    <style>
+        /* Keep content below fixed-top navbar */
+        .dashboard-container {
+            padding-top: 120px;
+            padding-bottom: 48px;
+        }
+
+        .dashboard-sidebar {
+            background-color: var(--dark-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .dashboard-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .dashboard-menu-item:hover,
+        .dashboard-menu-item.active {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .dashboard-menu-item i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        .dashboard-menu-item.active {
+            border-left: 3px solid var(--primary-color);
+            background-color: rgba(229, 9, 20, 0.05);
+        }
+
+        .dashboard-card {
+            background-color: var(--dark-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dashboard-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dashboard-card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        /* Table overrides for dark theme */
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-primary);
+            --bs-table-border-color: var(--border-color);
+        }
+
+        .table th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-bottom-width: 1px;
+        }
+
+        /* Avatar and small helpers aligned with theme */
+        .user-avatar-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), rgba(229, 9, 20, 0.6));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+            box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+        }
+
+        .ticket-poster-thumb {
+            width: 40px;
+            height: 60px;
+            background-color: var(--dark-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-right: 12px;
+        }
+
+        .ticket-poster-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .poster-gradient-bottom {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="container dashboard-container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="dashboard-sidebar">
+                        <div class="text-center mb-4 pb-3 border-bottom border-secondary" style="border-color: var(--border-color) !important;">
+                            <div class="user-avatar-large">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <h5 class="mb-1 text-white">Vusal Aliyev</h5>
+                            <p class="text-muted small mb-0">Member since 2024</p>
+                        </div>
+                        <nav class="dashboard-menu">
+                            <a href="#" class="dashboard-menu-item active">
+                                <i class="bi bi-grid-fill"></i> Dashboard
+                            </a>
+                            <a href="#" class="dashboard-menu-item">
+                                <i class="bi bi-ticket-perforated-fill"></i> My Tickets
+                            </a>
+                            <a href="#" class="dashboard-menu-item">
+                                <i class="bi bi-bookmark-heart-fill"></i> Watchlist
+                            </a>
+                            <a href="#" class="dashboard-menu-item">
+                                <i class="bi bi-gear-fill"></i> Settings
+                            </a>
+                            <div class="my-3 border-top border-secondary" style="border-color: var(--border-color) !important;"></div>
+                            <a th:href="@{/logout}" class="dashboard-menu-item text-danger">
+                                <i class="bi bi-box-arrow-right"></i> Sign Out
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="col-lg-9 dashboard-content">
+                    <!-- Welcome Header -->
+                    <div class="mb-4">
+                        <h2 class="fw-bold mb-1">Welcome back, Vusal!</h2>
+                        <p class="text-secondary">Here's what's happening with your account today.</p>
+                    </div>
+
+                    <!-- Stats Row -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="bi bi-ticket-fill"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>12</h4>
+                                    <p>Tickets Bought</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="stat-card">
+                                <div class="stat-icon"
+                                    style="background-color: rgba(245, 197, 24, 0.1); color: var(--secondary-color);">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>5</h4>
+                                    <p>Reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="stat-icon"
+                                    style="background-color: rgba(13, 110, 253, 0.1); color: #0d6efd;">
+                                    <i class="bi bi-bookmark-fill"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>24</h4>
+                                    <p>Watchlist</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Tickets -->
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h5 class="dashboard-card-title">Recent Tickets</h5>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Movie</th>
+                                        <th scope="col">Cinema</th>
+                                        <th scope="col">Date & Time</th>
+                                        <th scope="col">Seats</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ticket-poster-thumb">
+                                                    <img src="https://image.tmdb.org/t/p/w200/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Poster">
+                                                </div>
+                                                <span class="fw-medium text-white">The Dark Knight</span>
+                                            </div>
+                                        </td>
+                                        <td>Park Cinema</td>
+                                        <td>
+                                            <div class="text-white">Oct 24, 2024</div>
+                                            <div class="small text-muted">20:00</div>
+                                        </td>
+                                        <td>F12, F13</td>
+                                        <td><span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill">Active</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-dark text-white"><i class="bi bi-download"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="ticket-poster-thumb">
+                                                    <img src="https://image.tmdb.org/t/p/w200/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg" alt="Poster">
+                                                </div>
+                                                <span class="fw-medium text-white">Inception</span>
+                                            </div>
+                                        </td>
+                                        <td>CinemaPlus</td>
+                                        <td>
+                                            <div class="text-white">Sep 15, 2024</div>
+                                            <div class="small text-muted">18:30</div>
+                                        </td>
+                                        <td>A5, A6</td>
+                                        <td><span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill">Past</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-dark text-white"><i class="bi bi-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Watchlist Preview (Optional) -->
+                    <div class="dashboard-card">
+                         <div class="dashboard-card-header">
+                            <h5 class="dashboard-card-title">Watchlist</h5>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3">View All</a>
+                        </div>
+                        <div class="row g-3">
+                             <div class="col-6 col-md-3 col-lg-2">
+                                 <div class="ratio ratio-2x3 rounded overflow-hidden position-relative group">
+                                     <img src="https://image.tmdb.org/t/p/w300/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                     <div class="position-absolute bottom-0 start-0 w-100 p-2 poster-gradient-bottom text-center">
+                                         <span class="small text-white fw-bold">Venom</span>
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="col-6 col-md-3 col-lg-2">
+                                 <div class="ratio ratio-2x3 rounded overflow-hidden position-relative">
+                                     <img src="https://image.tmdb.org/t/p/w300/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg" class="w-100 h-100 object-fit-cover" alt="">
+                                      <div class="position-absolute bottom-0 start-0 w-100 p-2 poster-gradient-bottom text-center">
+                                         <span class="small text-white fw-bold">Fight Club</span>
+                                     </div>
+                                 </div>
+                             </div>
+                              <!-- Add more items as needed -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/guest/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trailer - CineWire</title>
+    <!-- Trailer CSS -->
+    <link rel="stylesheet" href="/front/css/trailer.css">
+    <style>
+        /* Force trailer page to be visible and take up space */
+        .trailer-page {
+            display: flex !important;
+            padding-top: clamp(60px, 7vh, 80px);
+            /* Offset for fixed navbar */
+            min-height: calc(100vh - clamp(260px, 30vh, 300px));
+            /* Fill space between header and footer */
+            background-color: var(--background-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Trailer Content -->
+        <section id="trailerPage" class="trailer-page">
+            <div class="container trailer-container">
+                <div class="trailer-layout">
+                    <!-- Video Player Side -->
+                    <div class="trailer-video-side">
+                        <div class="video-wrapper">
+                            <!-- Header Overlay -->
+                            <div class="video-header-overlay">
+                                <a class="video-close-btn" href="index.html">
+                                    <i class="bi bi-x-lg"></i> Close
+                                </a>
+                                <button class="video-share-btn">
+                                    <i class="bi bi-share-fill"></i>
+                                </button>
+                            </div>
+
+                            <!-- YouTube Iframe -->
+                            <iframe id="trailerFrame" class="video-iframe" th:src="${movie.trailerEmbedUrl}"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <!-- Interactions Row -->
+                        <div class="video-interactions-row">
+                            <a th:href="@{/front/guest/movie/{id}/ticket(id=${movie.id})}"
+                                class="interact-btn buy-ticket">
+                                <i class="bi bi-ticket-perforated-fill ticket-icon"></i>
+                                <span>Buy Ticket</span>
+                                <i class="bi bi-plus-lg plus-icon"></i>
+                            </a>
+                            <button class="interact-btn comments">
+                                <i class="bi bi-chat-left-text-fill"></i>
+                                <span>Comments</span>
+                                <i class="bi bi-plus-lg plus-icon"></i>
+                            </button>
+                            <div class="like-dislike-group">
+                                <button class="like-btn">
+                                    <i class="bi bi-hand-thumbs-up"></i>
+                                    <span class="like-count" th:text="${movie.likeCount}">7.6K</span>
+                                </button>
+                                <div class="divider"></div>
+                                <button class="dislike-btn">
+                                    <i class="bi bi-hand-thumbs-down"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Side -->
+                    <div class="trailer-sidebar-side">
+                        <div class="sidebar-header-row">
+                            <div class="sidebar-poster-wrap">
+                                <img id="trailerPoster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
+                                <button class="sidebar-plus-btn"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="sidebar-text-info">
+                                <h2 id="trailerTitle"
+                                    th:text="${movie.title} + ' (' + ${#temporals.format(movie.releaseDate, 'yyyy')} + ')'">
+                                    Movie Title (Year)</h2>
+                                <p id="trailerGenres"
+                                    th:text="${movie.genres != null && !movie.genres.isEmpty()} ? ${movie.genres[0]} : ''">
+                                    Genre</p>
+                                <div class="sidebar-imdb-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <span id="trailerImdbRating" th:text="${movie.imdbRating}">8.5</span>
+                                </div>
+                            </div>
+                            <button class="sidebar-arrow-icon"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                        <hr class="sidebar-line">
+                        <div class="sidebar-description-area">
+                            <h3>Official Teaser</h3>
+                            <p id="trailerDescription" th:text="${movie.description}">Description...</p>
+                            <button class="sidebar-rate-btn" id="rateMovieBtn">
+                                <i class="bi bi-star"></i>
+                                <span>Rate Movie</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- Minimal JS for URL param parsing (will be replaced by Thymeleaf) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+        });
+    </script>
+
+    <script>
+        // Init logic for trailer page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Redirect interaction buttons to Sign In
+            const interactionButtons = document.querySelectorAll('.comments, .like-btn, .dislike-btn, .sidebar-plus-btn');
+            interactionButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    redirectToSignIn();
+                });
+            });
+
+            // Rate Button Logic (Demo)
+            const rateBtn = document.getElementById('rateMovieBtn');
+            if (rateBtn) {
+                rateBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // In a real app, this would open a rating modal
+                    // For now, let's toggle the icon to filled to show "Rated" state
+                    const icon = rateBtn.querySelector('i');
+                    if (icon.classList.contains('bi-star')) {
+                        icon.classList.replace('bi-star', 'bi-star-fill');
+                        icon.style.color = '#F5C518'; // Gold
+                        rateBtn.querySelector('span').textContent = 'Rated';
+                    } else {
+                        icon.classList.replace('bi-star-fill', 'bi-star');
+                        icon.style.color = ''; // Reset
+                        rateBtn.querySelector('span').textContent = 'Rate Movie';
+                    }
+                });
+            }
+
+            // Sync Sidebar Height with Video
+            function syncSidebarHeight() {
+                const videoSide = document.querySelector('.trailer-video-side'); // Use the full video side height
+                const sidebar = document.querySelector('.trailer-sidebar-side');
+
+                if (videoSide && sidebar && window.innerWidth > 992) {
+                    const videoHeight = videoSide.offsetHeight;
+                    sidebar.style.height = videoHeight + 'px';
+                    sidebar.style.overflowY = 'auto';
+                } else if (sidebar) {
+                    sidebar.style.height = 'auto';
+                    sidebar.style.overflowY = 'visible';
+                }
+            }
+
+            // Run on load and resize
+            syncSidebarHeight();
+            window.addEventListener('resize', syncSidebarHeight);
+        });
+    </script>
+</body>
+
+</html>

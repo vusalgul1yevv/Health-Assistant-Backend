@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/user/layout}">
+
+<head>
+    <title>Create Account - CineWire</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+
+        <div class="auth-overlay"></div>
+
+        <div class="auth-container">
+            <!-- LEFT SIDE: BENEFITS (FanRewards) -->
+            <div class="auth-benefits">
+
+
+                <div class="benefits-grid">
+                    <!-- Item 1 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-ticket-perforated-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Buy cinema
+                            tickets faster and easier</div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-tags-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Access
+                            exclusive
+                            coupons and discounts</div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-star-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Rate movies
+                            and
+                            share your reviews</div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-wallet2 benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Track your
+                            tickets and savings in one place</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: FORM -->
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-title">Create Account</div>
+                    <div class="auth-subtitle">Join the ultimate cinema experience</div>
+                </div>
+
+                <form th:action="@{/login}">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control-dark" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control-dark" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control-dark" placeholder="Create a password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="login.html">Sign In</a>
+                    <br><br>
+                    <a href="index.html" style="font-size: 0.85rem; color: #808080;"><i class="bi bi-arrow-left"></i>
+                        Back
+                        to Home</a>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</body>
+
+</html>

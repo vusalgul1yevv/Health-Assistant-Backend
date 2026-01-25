@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/guest/layout}">
+
+<head>
+    <title>CineWire - Home</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Hero Section (Main Slider) -->
+        <section id="home" class="hero-section">
+            <div class="hero-composite">
+                <div class="hero-main">
+                    <div class="hero-slider" id="heroSlider">
+                        <div th:each="movie, iterStat : ${sliderMovies}" class="hero-slide"
+                            th:classappend="${iterStat.first} ? ' active'" th:data-title="${movie.title}"
+                            th:data-duration="${movie.durationMinutes} + ' min'" th:data-thumb="${movie.posterUrl}"
+                            th:data-bg="${movie.backdropUrl}" data-watch="Watch Now" th:data-like="${movie.likeCount}"
+                            data-comment="0">
+                            <div class="slide-background" th:style="|background-image: url('${movie.backdropUrl}');|">
+                            </div>
+                            <div class="slide-overlay"></div>
+                            <div class="hero-slide-content">
+                                <div class="hero-poster-wrap">
+                                    <img class="hero-poster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
+                                    <!--                                    <button class="hero-poster-add"-->
+                                    <!--                                        th:onclick="'toggleWatchlist(\'' + ${movie.title} + '\', this)'"-->
+                                    <!--                                        style="position: absolute; top: 10px; left: 10px; width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.45); color: var(&#45;&#45;text-primary); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); transition: var(&#45;&#45;transition);">-->
+                                    <!--                                        <i class="bi bi-plus-lg"></i>-->
+                                    <!--                                    </button>-->
+                                    <button class="hero-poster-add" th:attr="data-title=${movie.title}"
+                                        onclick="toggleWatchlist(this)">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                                <div class="hero-info">
+                                    <a class="hero-play" th:href="@{/front/guest/movie/{id}/trailer(id=${movie.id})}">
+                                        <i class="bi bi-play-fill"></i>
+                                    </a>
+                                    <div class="hero-text">
+                                        <div class="hero-watch">Watch Now</div>
+                                        <div class="hero-title" th:text="${movie.title}">Movie Title</div>
+                                        <div class="hero-stats">
+                                            <span class="hero-stat"><i class="bi bi-hand-thumbs-up"></i><span
+                                                    th:text="${movie.likeCount}">0</span></span>
+                                            <span class="hero-stat"><i
+                                                    class="bi bi-heart-fill"></i><span>0</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="hero-duration" th:text="${movie.durationMinutes} + ' min'">0 min</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="hero-nav prev" onclick="changeHeroSlide(-1)"><i
+                            class="bi bi-chevron-left"></i></button>
+                    <button class="hero-nav next" onclick="changeHeroSlide(1)"><i
+                            class="bi bi-chevron-right"></i></button>
+                </div>
+
+                <aside class="hero-upnext" aria-label="Up next">
+                    <div class="upnext-header">Up next</div>
+                    <div class="upnext-viewport">
+                        <div class="upnext-track" id="upNextTrack">
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+                                        alt="The Dark Knight">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('The Dark Knight', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=2_iM-gX0b6Y&poster=https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg&title=The%20Dark%20Knight&year=2008&genre=Action,%20Crime&likes=1.2K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:32</div>
+                                    </div>
+                                    <div class="upnext-title">The Dark Knight</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 383</span>
+                                        <span><i class="bi bi-heart-fill"></i> 247</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg"
+                                        alt="Inception">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('Inception', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=Yo_YtX04k2Q&poster=https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg&title=Inception&year=2010&genre=Action,%20Sci-Fi&likes=892"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">1:47</div>
+                                    </div>
+                                    <div class="upnext-title">Inception</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 215</span>
+                                        <span><i class="bi bi-heart-fill"></i> 82</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                                        alt="Interstellar">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('Interstellar', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=0vxOHD18wPs&poster=https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg&title=Interstellar&year=2014&genre=Adventure,%20Sci-Fi&likes=2.1K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">3:01</div>
+                                    </div>
+                                    <div class="upnext-title">Interstellar</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 97</span>
+                                        <span><i class="bi bi-heart-fill"></i> 56</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://m.media-amazon.com/images/M/MV5BYTg5OTMyMGMtYzMwNC00NDMyLWE0OGUtMTQ1ODcwM2FjOTM4XkEyXkFqcGc@._V1_.jpg"
+                                        alt="Smile 2">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('Smile 2', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=cM-d3W_PqCg&poster=https://m.media-amazon.com/images/M/MV5BYTg5OTMyMGMtYzMwNC00NDMyLWE0OGUtMTQ1ODcwM2FjOTM4XkEyXkFqcGc@._V1_.jpg&title=Smile%202&year=2024&genre=Horror,%20Thriller&likes=567"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:12</div>
+                                    </div>
+                                    <div class="upnext-title">Smile 2</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 8.4K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 1.2K</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg"
+                                        alt="The Matrix">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('The Matrix', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=nUEQNVV3Gfs&poster=https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg&title=The%20Matrix&year=1999&genre=Action,%20Sci-Fi&likes=3.4K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:16</div>
+                                    </div>
+                                    <div class="upnext-title">The Matrix</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 25.3K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 4.5K</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://m.media-amazon.com/images/M/MV5BNjU0NDFkMTQtZWY5OS00MmZhLTg3Y2QtZmJhMzMzMWYyYjc2XkEyXkFqcGc@._V1_.jpg"
+                                        alt="2001: A Space Odyssey">
+                                    <button class="hero-poster-add"
+                                        onclick="toggleWatchlist('2001: A Space Odyssey', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=lfF0D9EDRCk&poster=https://m.media-amazon.com/images/M/MV5BNjU0NDFkMTQtZWY5OS00MmZhLTg3Y2QtZmJhMzMzMWYyYjc2XkEyXkFqcGc@._V1_.jpg&title=2001:%20A%20Space%20Odyssey&year=1968&genre=Sci-Fi,%20Adventure&likes=1.8K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:29</div>
+                                    </div>
+                                    <div class="upnext-title">2001: A Space Odyssey</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 14.1K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 2.1K</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://www.originalfilmart.com/cdn/shop/products/CityofGod_2002_original_film_art_4a63eed3-6dba-4b88-b167-f21ebc6c812b_1600x.jpg?v=1591219743"
+                                        alt="City of God">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('City of God', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=0Fj6R2zL-w4&poster=https://www.originalfilmart.com/cdn/shop/products/CityofGod_2002_original_film_art_4a63eed3-6dba-4b88-b167-f21ebc6c812b_1600x.jpg?v=1591219743&title=City%20of%20God&year=2002&genre=Crime,%20Drama&likes=744"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:10</div>
+                                    </div>
+                                    <div class="upnext-title">City of God</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 19.8K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 3.4K</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="upnext-footer" href="#" onclick="redirectToSignIn(); return false;">Browse trailers <i
+                            class="bi bi-chevron-right"></i></a>
+                </aside>
+            </div>
+        </section>
+
+
+
+        <!-- Coupon Slider Section -->
+        <section id="coupons" class="coupon-section">
+            <div class="container">
+                <div class="coupon-slider">
+                    <div class="coupon-slide">
+                        <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&h=400&fit=crop"
+                            alt="Coupon 1">
+                        <div class="coupon-overlay">
+                            <h2>Use cinema coupons now</h2>
+                            <button class="btn btn-primary btn-get-coupons" onclick="redirectToSignIn()">Get
+                                Coupons</button>
+                        </div>
+                    </div>
+                    <div class="coupon-slide">
+                        <img src="https://images.unsplash.com/photo-1557683311-eac922347aa1?w=1200&h=400&fit=crop"
+                            alt="Coupon 2">
+                        <div class="coupon-overlay">
+                            <h2>Use cinema coupons now</h2>
+                            <button class="btn btn-primary btn-get-coupons" onclick="redirectToSignIn()">Get
+                                Coupons</button>
+                        </div>
+                    </div>
+                    <div class="coupon-slide">
+                        <img src="https://images.unsplash.com/photo-1557683304-673a23048d34?w=1200&h=400&fit=crop"
+                            alt="Coupon 3">
+                        <div class="coupon-overlay">
+                            <h2>Use cinema coupons now</h2>
+                            <button class="btn btn-primary btn-get-coupons" onclick="redirectToSignIn()">Get
+                                Coupons</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Movies Slider -->
+        <section class="movies-section">
+            <div class="container">
+                <h2 class="section-title">Current Movies</h2>
+                <div class="movies-slider-container">
+                    <button class="slider-btn prev-btn" onclick="slideMovies('current', -1)">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <div class="movies-slider" id="currentMoviesSlider">
+
+                        <!-- 1. The Dark Knight -->
+                        <div class="movie-card">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="The Dark Knight">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('The Dark Knight', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.5</div>
+                                <h4>The Dark Knight</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('The Dark Knight', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <a class="btn-card-trailer" href="trailer.html?v=2_iM-gX0b6Y">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </a>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2. Inception -->
+                        <div class="movie-card">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Inception">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Inception', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 5.0</div>
+                                <h4>Inception</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Inception', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <a class="btn-card-trailer" href="trailer.html?v=Yo_YtX04k2Q">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </a>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3. Interstellar -->
+                        <div class="movie-card">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Interstellar">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Interstellar', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Interstellar</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Interstellar', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <a class="btn-card-trailer" href="trailer.html?v=0vxOHD18wPs">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </a>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 4. The Matrix -->
+                        <div class="movie-card">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="The Matrix">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('The Matrix', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>The Matrix</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('The Matrix', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <a class="btn-card-trailer" href="trailer.html?v=nUEQNVV3Gfs">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </a>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 5. Blade Runner -->
+                        <div class="movie-card">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Blade Runner">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Blade Runner', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Blade Runner</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Blade Runner', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <a class="btn-card-trailer" href="trailer.html?v=eogpIG53Cis">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </a>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 6. Dune -->
+                        <div class="movie-card">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Dune">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Dune', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.6</div>
+                                <h4>Dune</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Dune', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <a class="btn-card-trailer" href="trailer.html?v=8g18jFHCLXk">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </a>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 7. The Dark Knight Rises -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('The Dark Knight Rises', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="The Dark Knight Rises">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('The Dark Knight Rises', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.4</div>
+                                <h4>The Dark Knight Rises</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('The Dark Knight Rises', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 8. Tenet -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Tenet', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Tenet">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Tenet', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.3</div>
+                                <h4>Tenet</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Tenet', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 9. Oppenheimer -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Oppenheimer', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Oppenheimer">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Oppenheimer', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Oppenheimer</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Oppenheimer', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 10. Barbie -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Barbie', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Barbie">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Barbie', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.2</div>
+                                <h4>Barbie</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Barbie', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 11. Mission Impossible -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Mission Impossible', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Mission Impossible">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Mission Impossible', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.6</div>
+                                <h4>Mission Impossible</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Mission Impossible', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 12. John Wick 4 -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('John Wick 4', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="John Wick 4">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('John Wick 4', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>John Wick 4</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('John Wick 4', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 13. Spider-Man -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Spider-Man', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Spider-Man">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Spider-Man', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Spider-Man</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Spider-Man', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 14. Avengers -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Avengers', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Avengers">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Avengers', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Avengers</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Avengers', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 15. Iron Man -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Iron Man', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Iron Man">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Iron Man', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Iron Man</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Iron Man', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 16. Thor -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Thor', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Thor">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Thor', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.5</div>
+                                <h4>Thor</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Thor', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 17. Captain America -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Captain America', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Captain America">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Captain America', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.6</div>
+                                <h4>Captain America</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Captain America', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 18. Black Widow -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Black Widow', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Black Widow">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Black Widow', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.5</div>
+                                <h4>Black Widow</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Black Widow', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-btn next-btn" onclick="slideMovies('current', 1)">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coming Soon Movies Slider -->
+        <section class="movies-section">
+            <div class="container">
+                <h2 class="section-title">Coming Soon</h2>
+                <div class="movies-slider-container">
+                    <button class="slider-btn prev-btn" onclick="slideMovies('coming', -1)">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <div class="movies-slider" id="comingMoviesSlider">
+                        <!-- 1. Avatar 3 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Avatar 3', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Avatar 3">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Avatar 3', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Avatar 3</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Avatar 3', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2. Spider-Man 4 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Spider-Man 4', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Spider-Man 4">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Spider-Man 4', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Spider-Man 4</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Spider-Man 4', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3. Deadpool 3 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Deadpool 3', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Deadpool 3">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Deadpool 3', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Deadpool 3</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Deadpool 3', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 4. The Batman 2 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('The Batman 2', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="The Batman 2">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('The Batman 2', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>The Batman 2</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('The Batman 2', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 5. Guardians 3 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Guardians 3', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Guardians 3">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Guardians 3', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Guardians 3</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Guardians 3', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 6. Black Panther 3 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Black Panther 3', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Black Panther 3">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Black Panther 3', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Black Panther 3</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Black Panther 3', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 7. Fantastic Four -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Fantastic Four', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Fantastic Four">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Fantastic Four', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Fantastic Four</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Fantastic Four', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 8. Superman Legacy -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Superman Legacy', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Superman Legacy">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Superman Legacy', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Superman Legacy</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Superman Legacy', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 9. Joker 2 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Joker 2', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Joker 2">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Joker 2', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Joker 2</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Joker 2', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 10. Dune Part 2 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Dune Part 2', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Dune Part 2">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Dune Part 2', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Dune Part 2</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Dune Part 2', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 11. Mission Impossible 8 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Mission Impossible 8', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Mission Impossible 8">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Mission Impossible 8', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Mission Impossible 8</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Mission Impossible 8', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 12. Fast X Part 2 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Fast X Part 2', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Fast X Part 2">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Fast X Part 2', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.6</div>
+                                <h4>Fast X Part 2</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Fast X Part 2', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 13. Venom 3 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Venom 3', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Venom 3">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Venom 3', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.5</div>
+                                <h4>Venom 3</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Venom 3', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 14. Gladiator 2 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Gladiator 2', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Gladiator 2">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Gladiator 2', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Gladiator 2</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Gladiator 2', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 15. Kingdom of the Planet of the Apes -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Planet of the Apes', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Planet of the Apes">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Planet of the Apes', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Planet of the Apes</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Planet of the Apes', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 16. Ballerina -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Ballerina', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Ballerina">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Ballerina', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.6</div>
+                                <h4>Ballerina</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Ballerina', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 17. Mickey 17 -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Mickey 17', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Mickey 17">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Mickey 17', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Mickey 17</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Mickey 17', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 18. Kraven the Hunter -->
+                        <div class="movie-card coming-soon"
+                            onclick="openTrailerPage('Kraven', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Kraven">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Kraven', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                                <div class="coming-soon-badge">Coming Soon</div>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Kraven</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Kraven', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-btn next-btn" onclick="slideMovies('coming', 1)">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Rated Movies Slider -->
+        <section class="movies-section">
+            <div class="container">
+                <h2 class="section-title">Top Rated Movies</h2>
+                <div class="movies-slider-container">
+                    <button class="slider-btn prev-btn" onclick="slideMovies('top', -1)">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <div class="movies-slider" id="topMoviesSlider">
+                        <!-- 1. The Shawshank Redemption -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('The Shawshank Redemption', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="The Shawshank Redemption">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('The Shawshank Redemption', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 5.0</div>
+                                <h4>The Shawshank Redemption</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('The Shawshank Redemption', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2. The Godfather -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('The Godfather', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="The Godfather">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('The Godfather', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 5.0</div>
+                                <h4>The Godfather</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('The Godfather', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 3. Pulp Fiction -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Pulp Fiction', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Pulp Fiction">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Pulp Fiction', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Pulp Fiction</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Pulp Fiction', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 4. Fight Club -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Fight Club', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Fight Club">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Fight Club', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Fight Club</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Fight Club', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 5. Forrest Gump -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Forrest Gump', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Forrest Gump">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Forrest Gump', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Forrest Gump</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Forrest Gump', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 6. Dark Knight -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Dark Knight', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Dark Knight">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Dark Knight', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Dark Knight</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Dark Knight', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 7. 12 Angry Men -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('12 Angry Men', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="12 Angry Men">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('12 Angry Men', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>12 Angry Men</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('12 Angry Men', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 8. Schindler's List -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Schindler List', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="Schindler List">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Schindler List', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Schindler List</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Schindler List', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 9. Lord of the Rings 1 -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('LOTR 1', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="LOTR 1">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('LOTR 1', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>LOTR 1</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('LOTR 1', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 10. Lord of the Rings 2 -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('LOTR 2', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="LOTR 2">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('LOTR 2', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>LOTR 2</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('LOTR 2', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 11. Lord of the Rings 3 -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('LOTR 3', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="LOTR 3">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('LOTR 3', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 5.0</div>
+                                <h4>LOTR 3</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('LOTR 3', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 12. Star Wars V -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Star Wars V', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Star Wars V">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Star Wars V', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>Star Wars V</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Star Wars V', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 13. Goodfellas -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Goodfellas', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Goodfellas">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Goodfellas', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Goodfellas</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Goodfellas', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 14. 7 Samurai -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('7 Samurai', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="7 Samurai">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('7 Samurai', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>7 Samurai</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('7 Samurai', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 15. Se7en -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Se7en', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Se7en">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Se7en', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.7</div>
+                                <h4>Se7en</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Se7en', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 16. Silence of the Lambs -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Silence of the Lambs', 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&h=600&fit=crop"
+                                    alt="Silence of the Lambs">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Silence of the Lambs', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Silence of the Lambs</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Silence of the Lambs', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 17. City of God -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('City of God', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop"
+                                    alt="City of God">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('City of God', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.9</div>
+                                <h4>City of God</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('City of God', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 18. Life is Beautiful -->
+                        <div class="movie-card"
+                            onclick="openTrailerPage('Life is Beautiful', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop')">
+                            <div class="movie-poster">
+                                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=600&fit=crop"
+                                    alt="Life is Beautiful">
+                                <button class="hero-poster-add"
+                                    onclick="event.stopPropagation(); toggleWatchlist('Life is Beautiful', this)"><i
+                                        class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <div class="movie-info">
+                                <div class="rating"><i class="bi bi-star-fill"></i> 4.8</div>
+                                <h4>Life is Beautiful</h4>
+                                <div class="card-actions">
+                                    <button class="btn-card-watchlist"
+                                        onclick="event.stopPropagation(); toggleWatchlist('Life is Beautiful', this)">
+                                        <i class="bi bi-plus-lg"></i> Watchlist
+                                    </button>
+                                    <div class="card-bottom-row">
+                                        <button class="btn-card-trailer">
+                                            <i class="bi bi-play-fill"></i> Trailer
+                                        </button>
+                                        <button class="btn-card-info" onclick="event.stopPropagation();">
+                                            <i class="bi bi-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-btn next-btn" onclick="slideMovies('top', 1)">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="section-title">What Our Users Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">"Best cinema platform I've ever used! The movie selection is
+                            incredible
+                            and the user experience is flawless."</p>
+                        <p class="testimonial-author">- Sarah Johnson</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="testimonial-text">"Love the trailer previews and easy ticket booking. Makes movie
+                            night
+                            planning so much easier!"</p>
+                        <p class="testimonial-author">- Michael Chen</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">"The watchlist feature is a game-changer. I can now keep track of
+                            all
+                            the movies I want to see!"</p>
+                        <p class="testimonial-author">- Emily Rodriguez</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Great platform with excellent movie recommendations. The rating
+                            system
+                            helps me find quality films."</p>
+                        <p class="testimonial-author">- David Kim</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">"The coupon system is fantastic! I've saved so much money on movie
+                            tickets. Highly recommend!"</p>
+                        <p class="testimonial-author">- Lisa Anderson</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission-section">
+            <div class="container">
+                <h2 class="section-title">Our Mission</h2>
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-film"></i>
+                        </div>
+                        <h3>Film Culture</h3>
+                        <p>Promoting and preserving the rich heritage of cinema, celebrating diverse storytelling from
+                            around the world.</p>
+                    </div>
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h3>Community</h3>
+                        <p>Building a vibrant community of film enthusiasts who share their passion, reviews, and
+                            recommendations.</p>
+                    </div>
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <h3>Quality Reviews</h3>
+                        <p>Providing authentic, detailed reviews that help moviegoers make informed decisions about
+                            their
+                            viewing choices.</p>
+                    </div>
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h3>Cinema Experience</h3>
+                        <p>Enhancing the movie-going experience with seamless booking, exclusive content, and
+                            personalized
+                            recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Info Modal -->
+        <div id="movieInfoModal" class="movie-info-modal" aria-hidden="true">
+            <div class="modal-overlay" onclick="closeMovieInfoModal()"></div>
+            <div class="modal-content-wrapper">
+                <button class="modal-close" onclick="closeMovieInfoModal()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <div class="modal-header-section">
+                    <!-- Movie Poster -->
+                    <div class="modal-poster-container">
+                        <img id="modalPoster" src="" alt="Movie Poster">
+                    </div>
+
+                    <!-- Movie Info (Title and Meta) -->
+                    <div class="modal-info-content">
+                        <h2 id="modalTitle" class="modal-title" style="cursor: pointer;"
+                            onclick="handleModalTitleClick()">
+                        </h2>
+
+                        <div class="modal-meta-row">
+                            <span id="modalYear">2025</span>
+                            <span class="meta-dot">•</span>
+                            <span id="modalDuration">1h</span>
+                            <span class="meta-dot">•</span>
+                            <span class="meta-badge">TV-MA</span>
+                        </div>
+
+                        <div class="modal-genres">
+                            <span>Fantasy</span>
+                            <span>Horror</span>
+                        </div>
+
+                        <div class="modal-rating-row">
+                            <div class="star-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <span id="modalRatingValue">8.0/10</span>
+                            </div>
+                            <button class="btn-rate-modal" onclick="redirectToSignIn()">
+                                <i class="bi bi-star"></i> Rate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description and Actions (Below Header) -->
+                <div class="modal-body-section">
+                    <p id="modalDescription" class="modal-description"></p>
+
+                    <div class="modal-actions">
+                        <button class="btn-modal-watchlist" onclick="redirectToSignIn()">
+                            <i class="bi bi-plus-lg"></i> Watchlist
+                        </button>
+                        <button class="btn-modal-like" onclick="redirectToSignIn()">
+                            <i class="bi bi-hand-thumbs-up"></i>
+                        </button>
+                        <button class="btn-modal-dislike" onclick="redirectToSignIn()">
+                            <i class="bi bi-hand-thumbs-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

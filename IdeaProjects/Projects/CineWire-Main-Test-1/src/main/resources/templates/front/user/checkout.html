@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/user/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - CineWire</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <main class="checkout-page">
+            <div class="checkout-container">
+                <div class="checkout-header">
+                    <a class="checkout-back" href="#" onclick="history.back(); return false;"><i class="bi bi-arrow-left"></i> Back</a>
+                </div>
+
+                <div class="checkout-grid">
+                    <!-- Left: Contact Form -->
+                    <section class="checkout-form-card" aria-label="Contact information">
+                        <form id="checkoutForm" novalidate>
+                            <div class="form-field">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" autocomplete="email"
+                                    placeholder="name@example.com" required>
+                                <div class="field-error" id="emailError" aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="phone">Phone number</label>
+                                <input id="phone" name="phone" type="tel" autocomplete="tel"
+                                    placeholder="+994 XX XXX XX XX" required>
+                                <div class="field-error" id="phoneError" aria-live="polite"></div>
+                            </div>
+
+                            <button class="btn-primary" type="submit">
+                                <i class="bi bi-check2-circle"></i>
+                                Confirm
+                            </button>
+
+                            <div class="form-success" id="formSuccess" aria-live="polite"></div>
+                        </form>
+                    </section>
+
+                    <!-- Right: Summary -->
+                    <!-- Right: Summary -->
+                    <div class="checkout-summary-wrapper">
+                        <div class="checkout-summary-title">Complete Your Order</div>
+                        <aside class="checkout-summary-card" aria-label="Order summary">
+                            <div class="card-title">Order Summary</div>
+
+                            <div class="summary-movie">
+                                <div class="summary-poster">
+                                    <img id="summaryPoster" alt="Movie poster" src="">
+                                </div>
+                                <div class="summary-movie-info">
+                                    <div class="summary-movie-title" id="summaryMovieTitle">-</div>
+                                    <div class="summary-movie-meta" id="summaryMovieMeta">-</div>
+                                </div>
+                            </div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-row">
+                                <span class="summary-label">Date</span>
+                                <span class="summary-value" id="summaryDate">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Time</span>
+                                <span class="summary-value" id="summaryTime">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Cinema</span>
+                                <span class="summary-value" id="summaryCinema">-</span>
+                            </div>
+
+                            <div class="summary-row summary-row-top">
+                                <span class="summary-label">Seats</span>
+                                <span class="summary-value" id="summarySeatCount">-</span>
+                            </div>
+                            <div class="summary-seats" id="summarySeats">-</div>
+
+                            <div class="summary-divider"></div>
+
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span><span id="summaryTotal">0</span>₼</span>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/front/js/checkout.js"></script>
+</body>
+
+</html>

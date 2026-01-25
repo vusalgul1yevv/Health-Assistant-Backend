@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml" layout:decorate="~{dashboard/layout}">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Film əlavə et</title>
+</head>
+<body>
+<div id="wrapper">
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+            <div layout:fragment="content" class="container-fluid">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h1 class="h3 text-gray-800 mb-0">Film əlavə et</h1>
+                    <div class="text-muted small">Ctrl+Enter → Yadda saxla</div>
+                </div>
+
+                <form th:action="@{/dashboard/movie/add}" th:object="${form}" method="post" id="movieForm" novalidate>
+
+                    <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+                        Formda səhvlər var. Xahiş edirik yoxlayıb təkrar cəhd edin.
+                    </div>
+
+                    <!-- ESSENTIALS -->
+                    <div class="card mb-3">
+                        <div class="card-header d-flex align-items-center justify-content-between">
+                            <span>Əsas məlumatlar</span>
+                            <small class="text-muted">Ən vacib sahələr</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="title">Başlıq <span class="text-danger">*</span> <span id="ind-title" class="ml-2 small text-muted">(boş)</span></label>
+                                    <input id="title" type="text" th:field="*{title}" class="form-control" placeholder="Məs: Inception" required maxlength="255">
+                                    <small class="form-text text-muted"><span id="titleCount">0</span>/255</small>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Invalid</div>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="releaseDate">Çıxış tarixi <span class="text-danger">*</span> <span id="ind-releaseDate" class="ml-2 small text-muted">(boş)</span></label>
+                                    <input id="releaseDate" type="date" th:field="*{releaseDate}" class="form-control" required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}">Invalid</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-8">
+                                    <label for="description">Açıqlama <span class="text-danger">*</span> <span id="ind-description" class="ml-2 small text-muted">(boş)</span></label>
+                                    <textarea id="description" rows="4" th:field="*{description}" class="form-control" placeholder="Qısa sinopsis..." required maxlength="3000"></textarea>
+                                    <small class="form-text text-muted"><span id="descCount">0</span>/3000</small>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Invalid</div>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="durationMinutes">Müddət (dəq) <span class="text-danger">*</span> <span id="ind-durationMinutes" class="ml-2 small text-muted">(boş)</span></label>
+                                    <input id="durationMinutes" type="number" min="1" step="1" th:field="*{durationMinutes}" class="form-control" placeholder="Məs: 148" required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}">Invalid</div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="posterUrl">Poster URL <span class="text-danger">*</span> <span id="ind-posterUrl" class="ml-2 small text-muted">(boş)</span></label>
+                                    <input id="posterUrl" type="url" th:field="*{posterUrl}" class="form-control" placeholder="https://..." required maxlength="500">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('posterUrl')}" th:errors="*{posterUrl}">Invalid</div>
+                                    <div class="mt-2 border rounded d-flex align-items-center justify-content-center" style="height:220px; background:#f8f9fa;">
+                                        <img id="posterPreview" alt="Poster Preview" style="max-height:100%; max-width:100%; display:none; object-fit:cover;" />
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="trailerYoutubeId">Trailer (YouTube URL və ya ID) <span class="text-danger">*</span> <span id="ind-trailerYoutubeId" class="ml-2 small text-muted">(boş)</span></label>
+                                    <input id="trailerYoutubeId" type="text" th:field="*{trailerYoutubeId}" class="form-control" placeholder="https://youtube.com/watch?v=... və ya ID" required maxlength="50">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('trailerYoutubeId')}" th:errors="*{trailerYoutubeId}">Invalid</div>
+                                    <div class="form-check mt-3">
+                                        <input class="form-check-input" type="checkbox" id="nowShowing" th:field="*{nowShowing}">
+                                        <label class="form-check-label" for="nowShowing">Hal-hazırda nümayiş etdirilir</label>
+                                    </div>
+                                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('nowShowing')}" th:errors="*{nowShowing}">Invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADVANCED -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <a data-toggle="collapse" href="#advCollapse" role="button" aria-expanded="false" aria-controls="advCollapse">
+                                Ətraflı (advanced) sahələr
+                            </a>
+                        </div>
+                        <div class="collapse" id="advCollapse">
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="backdropUrl">Backdrop URL <span id="ind-backdropUrl" class="ml-2 small text-muted">(opsional)</span></label>
+                                        <input id="backdropUrl" type="url" th:field="*{backdropUrl}" class="form-control" placeholder="https://..." maxlength="500">
+                                        <div class="invalid-feedback" th:if="${#fields.hasErrors('backdropUrl')}" th:errors="*{backdropUrl}">Invalid</div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Janrlar <span class="text-danger">*</span> <span id="ind-genres" class="ml-2 small text-muted">(ən az 1)</span></label>
+                                        <div class="d-flex mb-2">
+                                            <input type="text" id="genreInput" class="form-control mr-2" placeholder="Məs: Action, Drama">
+                                            <button type="button" id="addGenreBtn" class="btn btn-outline-primary">Əlavə et</button>
+                                        </div>
+                                        <div id="genreTags" class="mb-2"></div>
+                                        <div id="genreHiddenContainer"></div>
+                                        <div class="invalid-feedback d-block" id="genreError" style="display:none;">Ən azı bir janr əlavə edin</div>
+                                        <div class="small text-muted">Tez əlavə: 
+                                            <span class="badge badge-light border mr-1 quick-genre" data-genre="Action">Action</span>
+                                            <span class="badge badge-light border mr-1 quick-genre" data-genre="Drama">Drama</span>
+                                            <span class="badge badge-light border mr-1 quick-genre" data-genre="Comedy">Comedy</span>
+                                            <span class="badge badge-light border mr-1 quick-genre" data-genre="Thriller">Thriller</span>
+                                            <span class="badge badge-light border mr-1 quick-genre" data-genre="Sci-Fi">Sci‑Fi</span>
+                                        </div>
+                                        <span class="invalid-feedback d-block" th:if="${#fields.hasErrors('genres')}" th:errors="*{genres}"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POWER MODE -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex align-items-center justify-content-between">
+                            <a data-toggle="collapse" href="#powerCollapse" role="button" aria-expanded="false" aria-controls="powerCollapse">
+                                Sürətli Məlumat Girişi (Power Mode)
+                            </a>
+                            <small class="text-muted">Opsional</small>
+                        </div>
+                        <div class="collapse" id="powerCollapse">
+                            <div class="card-body">
+                                <p class="text-muted small mb-2">Bir mətn blokunu buraya yerləşdirin. Sistem avtomatik olaraq sahələri doldurmağa çalışacaq. Nümunə:</p>
+                                <pre class="bg-light p-2 border" style="white-space:pre-wrap;">Title: Inception
+Release Date: 2010-07-16
+Duration: 148 min
+Genres: Action, Sci-Fi, Thriller
+Trailer: https://www.youtube.com/watch?v=YoHD9XEInc0
+Poster: https://image.tmdb.org/t/p/w500/qmDpIHrmpJINaRKAfWQfftjCdyi.jpg
+Backdrop: https://image.tmdb.org/t/p/original/s3TBrRGB1iav7gFOCNx3H31MoES.jpg
+Now Showing: no
+Description: A thief who steals corporate secrets through the use of dream-sharing technology ...</pre>
+                                <textarea id="powerInput" class="form-control mb-2" rows="6" placeholder="Mətni bura yapışdırın..."></textarea>
+                                <div class="d-flex">
+                                    <button type="button" id="powerFillBtn" class="btn btn-secondary mr-2">Auto-fill</button>
+                                    <button type="button" id="powerClearBtn" class="btn btn-light">Təmizlə</button>
+                                    <div id="powerResult" class="ml-3 small text-muted align-self-center"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a class="btn btn-outline-secondary" href="javascript:history.back()">Ləğv et</a>
+                        <button type="submit" class="btn btn-primary">Yadda saxla</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        const form = document.getElementById('movieForm');
+        const titleEl = document.getElementById('title');
+        const descEl = document.getElementById('description');
+        const releaseEl = document.getElementById('releaseDate');
+        const durationEl = document.getElementById('durationMinutes');
+        const posterEl = document.getElementById('posterUrl');
+        const trailerEl = document.getElementById('trailerYoutubeId');
+        const backdropEl = document.getElementById('backdropUrl');
+        const nowShowingEl = document.getElementById('nowShowing');
+
+        const indicators = {
+            title: document.getElementById('ind-title'),
+            description: document.getElementById('ind-description'),
+            releaseDate: document.getElementById('ind-releaseDate'),
+            durationMinutes: document.getElementById('ind-durationMinutes'),
+            posterUrl: document.getElementById('ind-posterUrl'),
+            trailerYoutubeId: document.getElementById('ind-trailerYoutubeId'),
+            backdropUrl: document.getElementById('ind-backdropUrl'),
+            genres: document.getElementById('ind-genres')
+        };
+
+        // Char counters
+        const titleCount = document.getElementById('titleCount');
+        const descCount = document.getElementById('descCount');
+        function updateCounters(){
+            titleCount.textContent = (titleEl.value || '').length;
+            descCount.textContent = (descEl.value || '').length;
+        }
+
+        // Poster preview
+        function updatePoster(){
+            const img = document.getElementById('posterPreview');
+            const url = posterEl.value.trim();
+            if(url){ img.src = url; img.style.display = 'block'; }
+            else { img.removeAttribute('src'); img.style.display = 'none'; }
+        }
+
+        // Field indicators and validity
+        function setIndicator(id, filled){
+            if(!indicators[id]) return;
+            indicators[id].textContent = filled ? '(dolu)' : '(boş)';
+            indicators[id].className = 'ml-2 small ' + (filled ? 'text-success' : 'text-muted');
+        }
+        function updateIndicators(){
+            setIndicator('title', !!titleEl.value.trim());
+            setIndicator('description', !!descEl.value.trim());
+            setIndicator('releaseDate', !!releaseEl.value);
+            setIndicator('durationMinutes', !!durationEl.value);
+            setIndicator('posterUrl', !!posterEl.value.trim());
+            setIndicator('trailerYoutubeId', !!trailerEl.value.trim());
+            setIndicator('backdropUrl', !!backdropEl.value.trim());
+            setIndicator('genres', document.querySelectorAll('#genreHiddenContainer input[name="genres"]').length > 0);
+        }
+        function bindValidity(el){
+            el.addEventListener('input', function(){
+                if(el.checkValidity()){
+                    el.classList.remove('is-invalid');
+                    el.classList.add('is-valid');
+                } else {
+                    el.classList.remove('is-valid');
+                }
+                updateIndicators();
+                updateCounters();
+                if(el === posterEl) updatePoster();
+            });
+            el.addEventListener('blur', function(){
+                if(!el.checkValidity()){
+                    el.classList.add('is-invalid');
+                }
+            });
+        }
+        [titleEl, descEl, releaseEl, durationEl, posterEl, trailerEl, backdropEl].forEach(bindValidity);
+        updateCounters();
+        updatePoster();
+        updateIndicators();
+
+        // Genres tags
+        const genreInput = document.getElementById('genreInput');
+        const addGenreBtn = document.getElementById('addGenreBtn');
+        const genreTags = document.getElementById('genreTags');
+        const genreHidden = document.getElementById('genreHiddenContainer');
+        const genreError = document.getElementById('genreError');
+
+        function addGenre(value){
+            const v = (value || '').trim();
+            if(!v) return;
+            // avoid duplicates (case-insensitive)
+            const exists = Array.from(genreHidden.querySelectorAll('input[name="genres"]')).some(i => (i.value||'').toLowerCase() === v.toLowerCase());
+            if(exists) return;
+            const tag = document.createElement('span');
+            tag.className = 'badge badge-primary mr-2 mb-2';
+            tag.textContent = v + ' ';
+            const x = document.createElement('button');
+            x.type = 'button';
+            x.className = 'btn btn-sm btn-light py-0';
+            x.textContent = '×';
+            x.onclick = function(){ tag.remove(); hidden.remove(); updateIndicators(); };
+            tag.appendChild(x);
+            genreTags.appendChild(tag);
+
+            const hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.name = 'genres';
+            hidden.value = v;
+            genreHidden.appendChild(hidden);
+
+            genreInput.value = '';
+            genreError.style.display = 'none';
+            updateIndicators();
+        }
+        addGenreBtn.addEventListener('click', () => {
+            const parts = genreInput.value.split(',');
+            parts.forEach(p => addGenre(p));
+        });
+        genreInput.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ','){
+                e.preventDefault();
+                const parts = genreInput.value.split(',');
+                parts.forEach(p => addGenre(p));
+            }
+        });
+        document.querySelectorAll('.quick-genre').forEach(el => {
+            el.addEventListener('click', () => addGenre(el.getAttribute('data-genre')));
+        });
+
+        // Power mode parsing
+        const powerInput = document.getElementById('powerInput');
+        const powerFillBtn = document.getElementById('powerFillBtn');
+        const powerClearBtn = document.getElementById('powerClearBtn');
+        const powerResult = document.getElementById('powerResult');
+
+        function parseDateToISO(s){
+            if(!s) return '';
+            s = s.trim();
+            // Normalize delimiters
+            const m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+            if(m){
+                const y = m[1], mo = ('0'+m[2]).slice(-2), d = ('0'+m[3]).slice(-2);
+                return `${y}-${mo}-${d}`;
+            }
+            const m2 = s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+            if(m2){
+                const d = ('0'+m2[1]).slice(-2), mo = ('0'+m2[2]).slice(-2), y = m2[3];
+                return `${y}-${mo}-${d}`;
+            }
+            const dt = new Date(s);
+            if(!isNaN(dt.getTime())){
+                const y = dt.getFullYear();
+                const mo = ('0'+(dt.getMonth()+1)).slice(-2);
+                const d = ('0'+dt.getDate()).slice(-2);
+                return `${y}-${mo}-${d}`;
+            }
+            return '';
+        }
+
+        function extractYoutubeId(input){
+            if(!input) return '';
+            let videoId = input.trim().replace(/"|'/g, '');
+            if(videoId.includes('youtube.com') || videoId.includes('youtu.be')){
+                if(videoId.includes('v=')){
+                    videoId = videoId.substring(videoId.indexOf('v=') + 2);
+                    if(videoId.includes('&')) videoId = videoId.substring(0, videoId.indexOf('&'));
+                } else if(videoId.includes('embed/')){
+                    videoId = videoId.substring(videoId.indexOf('embed/') + 6);
+                    if(videoId.includes('?')) videoId = videoId.substring(0, videoId.indexOf('?'));
+                } else if(videoId.includes('youtu.be/')){
+                    videoId = videoId.substring(videoId.lastIndexOf('/') + 1);
+                    if(videoId.includes('?')) videoId = videoId.substring(0, videoId.indexOf('?'));
+                }
+            }
+            return videoId;
+        }
+
+        function powerFill(){
+            const text = powerInput.value || '';
+            const lines = text.split(/\r?\n/);
+            const map = {
+                title: ['title','film','movie','başlıq','basliq'],
+                description: ['description','desc','synopsis','açıqlama','aciklama'],
+                durationMinutes: ['duration','runtime','length','müddət','muddet'],
+                releaseDate: ['release date','date','çıxış tarixi','cixis tarixi'],
+                posterUrl: ['poster','poster url','poster link','image'],
+                backdropUrl: ['backdrop','backdrop url','backdrop link'],
+                trailerYoutubeId: ['trailer','trailer id','trailer url','youtube'],
+                nowShowing: ['now showing','status','nümayiş','numayis'],
+                genres: ['genres','genre','janr','janrlar']
+            };
+            const inv = {};
+            Object.keys(map).forEach(k => map[k].forEach(alias => inv[alias] = k));
+
+            let filled = 0;
+
+            lines.forEach(line => {
+                const idx = line.indexOf(':');
+                if(idx === -1) return;
+                const rawKey = line.slice(0, idx).trim().toLowerCase();
+                const value = line.slice(idx+1).trim();
+                const key = inv[rawKey];
+                if(!key) return;
+                switch(key){
+                    case 'title': titleEl.value = value; filled++; break;
+                    case 'description': descEl.value = value; filled++; break;
+                    case 'durationMinutes':
+                        const n = value.match(/\d+/); if(n){ durationEl.value = parseInt(n[0],10); filled++; }
+                        break;
+                    case 'releaseDate':
+                        const iso = parseDateToISO(value); if(iso){ releaseEl.value = iso; filled++; }
+                        break;
+                    case 'posterUrl': posterEl.value = value; updatePoster(); filled++; break;
+                    case 'backdropUrl': backdropEl.value = value; filled++; break;
+                    case 'trailerYoutubeId': trailerEl.value = extractYoutubeId(value); filled++; break;
+                    case 'nowShowing':
+                        const val = value.toLowerCase();
+                        nowShowingEl.checked = (val === 'yes' || val === 'true' || val === 'bəli' || val === 'ha' || val === 'now_showing');
+                        filled++;
+                        break;
+                    case 'genres':
+                        value.split(/[,;]+/).forEach(g => addGenre(g));
+                        filled++;
+                        break;
+                }
+            });
+            updateIndicators();
+            updateCounters();
+            powerResult.textContent = filled ? (filled + ' sahə dolduruldu') : 'Dəyişiklik yoxdur';
+        }
+
+        powerFillBtn.addEventListener('click', powerFill);
+        powerClearBtn.addEventListener('click', function(){ powerInput.value=''; powerResult.textContent=''; });
+
+        // Keyboard shortcut Ctrl+Enter
+        document.addEventListener('keydown', function(e){
+            if(e.ctrlKey && e.key === 'Enter'){
+                e.preventDefault();
+                form.requestSubmit();
+            }
+        });
+
+        // Final client-side check for genres
+        form.addEventListener('submit', function(e){
+            const hasGenres = genreHidden.querySelectorAll('input[name="genres"]').length > 0;
+            if(!hasGenres){
+                e.preventDefault();
+                genreError.style.display = 'block';
+                document.getElementById('advCollapse').classList.add('show');
+                genreInput.focus();
+            }
+        });
+    })();
+</script>
+</body>
+</html>

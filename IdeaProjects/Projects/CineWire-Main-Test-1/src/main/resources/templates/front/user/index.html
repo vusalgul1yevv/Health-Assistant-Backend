@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/user/layout}">
+
+<head>
+    <title>CineWire - Home</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Hero Section (Main Slider) -->
+        <section id="home" class="hero-section">
+            <div class="hero-composite">
+                <div class="hero-main">
+                    <div class="hero-slider" id="heroSlider">
+                        <div th:each="movie, iterStat : ${sliderMovies}" class="hero-slide"
+                            th:classappend="${iterStat.first} ? ' active'" th:data-title="${movie.title}"
+                            th:data-duration="${movie.durationMinutes} + ' min'" th:data-thumb="${movie.posterUrl}"
+                            th:data-bg="${movie.backdropUrl}" data-watch="Watch Now" th:data-like="${movie.likeCount}"
+                            data-comment="0">
+                            <div class="slide-background" th:style="|background-image: url('${movie.backdropUrl}');|">
+                            </div>
+                            <div class="slide-overlay"></div>
+                            <div class="hero-slide-content">
+                                <div class="hero-poster-wrap">
+                                    <img class="hero-poster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
+                                    <button class="hero-poster-add" th:attr="data-title=${movie.title}"
+                                        onclick="toggleWatchlist(this)">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                                <div class="hero-info">
+                                    <a class="hero-play" th:href="@{/user/movie/{id}/trailer(id=${movie.id})}">
+                                        <i class="bi bi-play-fill"></i>
+                                    </a>
+                                    <div class="hero-text">
+                                        <div class="hero-watch">Watch Now</div>
+                                        <div class="hero-title" th:text="${movie.title}">Movie Title</div>
+                                        <div class="hero-stats">
+                                            <span class="hero-stat"><i class="bi bi-hand-thumbs-up"></i><span
+                                                    th:text="${movie.likeCount}">0</span></span>
+                                            <span class="hero-stat"><i
+                                                    class="bi bi-heart-fill"></i><span>0</span></span>
+                                        </div>
+                                    </div>
+                                    <div class="hero-duration" th:text="${movie.durationMinutes} + ' min'">0 min</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="hero-nav prev" onclick="changeHeroSlide(-1)"><i
+                            class="bi bi-chevron-left"></i></button>
+                    <button class="hero-nav next" onclick="changeHeroSlide(1)"><i
+                            class="bi bi-chevron-right"></i></button>
+                </div>
+
+                <aside class="hero-upnext" aria-label="Up next">
+                    <div class="upnext-header">Up next</div>
+                    <div class="upnext-viewport">
+                        <div class="upnext-track" id="upNextTrack">
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+                                        alt="The Dark Knight">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('The Dark Knight', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=2_iM-gX0b6Y&poster=https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg&title=The%20Dark%20Knight&year=2008&genre=Action,%20Crime&likes=1.2K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:32</div>
+                                    </div>
+                                    <div class="upnext-title">The Dark Knight</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 383</span>
+                                        <span><i class="bi bi-heart-fill"></i> 247</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg"
+                                        alt="Inception">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('Inception', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=Yo_YtX04k2Q&poster=https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg&title=Inception&year=2010&genre=Action,%20Sci-Fi&likes=892"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">1:47</div>
+                                    </div>
+                                    <div class="upnext-title">Inception</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 215</span>
+                                        <span><i class="bi bi-heart-fill"></i> 82</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                                        alt="Interstellar">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('Interstellar', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=0vxOHD18wPs&poster=https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg&title=Interstellar&year=2014&genre=Adventure,%20Sci-Fi&likes=2.1K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">3:01</div>
+                                    </div>
+                                    <div class="upnext-title">Interstellar</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 97</span>
+                                        <span><i class="bi bi-heart-fill"></i> 56</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://m.media-amazon.com/images/M/MV5BYTg5OTMyMGMtYzMwNC00NDMyLWE0OGUtMTQ1ODcwM2FjOTM4XkEyXkFqcGc@._V1_.jpg"
+                                        alt="Smile 2">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('Smile 2', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=cM-d3W_PqCg&poster=https://m.media-amazon.com/images/M/MV5BYTg5OTMyMGMtYzMwNC00NDMyLWE0OGUtMTQ1ODcwM2FjOTM4XkEyXkFqcGc@._V1_.jpg&title=Smile%202&year=2024&genre=Horror,%20Thriller&likes=567"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:12</div>
+                                    </div>
+                                    <div class="upnext-title">Smile 2</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 8.4K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 1.2K</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg"
+                                        alt="The Matrix">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('The Matrix', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=nUEQNVV3Gfs&poster=https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg&title=The%20Matrix&year=1999&genre=Action,%20Sci-Fi&likes=3.4K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:16</div>
+                                    </div>
+                                    <div class="upnext-title">The Matrix</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 25.3K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 4.5K</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://m.media-amazon.com/images/M/MV5BNjU0NDFkMTQtZWY5OS00MmZhLTg3Y2QtZmJhMzMzMWYyYjc2XkEyXkFqcGc@._V1_.jpg"
+                                        alt="2001: A Space Odyssey">
+                                    <button class="hero-poster-add"
+                                        onclick="toggleWatchlist('2001: A Space Odyssey', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=lfF0D9EDRCk&poster=https://m.media-amazon.com/images/M/MV5BNjU0NDFkMTQtZWY5OS00MmZhLTg3Y2QtZmJhMzMzMWYyYjc2XkEyXkFqcGc@._V1_.jpg&title=2001:%20A%20Space%20Odyssey&year=1968&genre=Sci-Fi,%20Adventure&likes=1.8K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:29</div>
+                                    </div>
+                                    <div class="upnext-title">2001: A Space Odyssey</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 1.8K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 320</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="upnext-item">
+                                <div class="upnext-thumb">
+                                    <img src="https://m.media-amazon.com/images/M/MV5BMjA4NDI0MTIxM15BMl5BanBnXkFtZTYwNTM0MzY2._V1_.jpg"
+                                        alt="The Prestige">
+                                    <button class="hero-poster-add" onclick="toggleWatchlist('The Prestige', this)"
+                                        style="position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;"><i
+                                            class="bi bi-plus-lg"></i></button>
+                                </div>
+                                <div class="upnext-content">
+                                    <div class="upnext-toprow">
+                                        <a class="upnext-play"
+                                            href="trailer.html?v=o4gHCmTQDVI&poster=https://m.media-amazon.com/images/M/MV5BMjA4NDI0MTIxM15BMl5BanBnXkFtZTYwNTM0MzY2._V1_.jpg&title=The%20Prestige&year=2006&genre=Drama,%20Mystery&likes=2.9K"><i
+                                                class="bi bi-play-fill"></i></a>
+                                        <div class="upnext-time">2:10</div>
+                                    </div>
+                                    <div class="upnext-title">The Prestige</div>
+                                    <div class="upnext-sub">Watch Now</div>
+                                    <div class="upnext-metrics">
+                                        <span><i class="bi bi-hand-thumbs-up"></i> 2.9K</span>
+                                        <span><i class="bi bi-heart-fill"></i> 890</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="category-section">
+            <div class="category-header">
+                <div class="section-title">Browse by Category</div>
+            </div>
+            <div class="category-grid">
+                <a href="#" class="category-card"
+                    style="background-image: url('https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg');">
+                    <div class="category-overlay"></div>
+                    <div class="category-name">Action</div>
+                </a>
+                <a href="#" class="category-card"
+                    style="background-image: url('https://image.tmdb.org/t/p/w500/pFlaoOXp51x87MGJKHKTKKn3MqM.jpg');">
+                    <div class="category-overlay"></div>
+                    <div class="category-name">Comedy</div>
+                </a>
+                <a href="#" class="category-card"
+                    style="background-image: url('https://image.tmdb.org/t/p/w500/bBS1q8k4xXy9X5aE4Qo7a8C4x8.jpg');">
+                    <div class="category-overlay"></div>
+                    <div class="category-name">Drama</div>
+                </a>
+                <a href="#" class="category-card"
+                    style="background-image: url('https://image.tmdb.org/t/p/w500/kGq9nZk8j9J8.jpg');">
+                    <div class="category-overlay"></div>
+                    <div class="category-name">Sci-Fi</div>
+                </a>
+                <a href="#" class="category-card"
+                    style="background-image: url('https://image.tmdb.org/t/p/w500/o8fM8.jpg');">
+                    <div class="category-overlay"></div>
+                    <div class="category-name">Horror</div>
+                </a>
+                <a href="#" class="category-card"
+                    style="background-image: url('https://image.tmdb.org/t/p/w500/9d4.jpg');">
+                    <div class="category-overlay"></div>
+                    <div class="category-name">Romance</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Coming Soon Section -->
+        <section class="movies-section">
+            <div class="section-header">
+                <div class="section-title">Coming Soon</div>
+                <a href="#" class="section-view-all">View All <i class="bi bi-chevron-right"></i></a>
+            </div>
+            <div class="movies-grid">
+                <!-- Movie Cards (Placeholders) -->
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://image.tmdb.org/t/p/w500/1E5baAaEse26fej7uHcjOgEE2t2.jpg" alt="Fast X">
+                        <div class="movie-overlay">
+                            <button class="btn-play"><i class="bi bi-play-fill"></i></button>
+                        </div>
+                        <button class="btn-watchlist"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">Fast X</div>
+                        <div class="movie-meta">2023 • Action</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://image.tmdb.org/t/p/w500/fiVW06jE7z9YnO4trhaMEdclSiC.jpg" alt="Fast X">
+                        <div class="movie-overlay">
+                            <button class="btn-play"><i class="bi bi-play-fill"></i></button>
+                        </div>
+                        <button class="btn-watchlist"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">Spider-Man: Across the Spider-Verse</div>
+                        <div class="movie-meta">2023 • Animation</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg" alt="Fast X">
+                        <div class="movie-overlay">
+                            <button class="btn-play"><i class="bi bi-play-fill"></i></button>
+                        </div>
+                        <button class="btn-watchlist"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">The Godfather</div>
+                        <div class="movie-meta">1972 • Crime</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://image.tmdb.org/t/p/w500/tmU7GeKVybMWFButWEGl2M4GeiP.jpg" alt="Fast X">
+                        <div class="movie-overlay">
+                            <button class="btn-play"><i class="bi bi-play-fill"></i></button>
+                        </div>
+                        <button class="btn-watchlist"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">The Godfather</div>
+                        <div class="movie-meta">1972 • Crime</div>
+                    </div>
+                </div>
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        <img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="Fast X">
+                        <div class="movie-overlay">
+                            <button class="btn-play"><i class="bi bi-play-fill"></i></button>
+                        </div>
+                        <button class="btn-watchlist"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">The Godfather</div>
+                        <div class="movie-meta">1972 • Crime</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

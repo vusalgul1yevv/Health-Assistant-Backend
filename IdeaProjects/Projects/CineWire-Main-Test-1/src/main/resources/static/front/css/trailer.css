@@ -1,0 +1,677 @@
+/* ===== Trailer Page ===== */
+.trailer-page {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    background-color: var(--background-dark);
+    padding: 140px 0 32px 0;
+    display: block;
+}
+
+.trailer-container {
+    max-width: 98%;
+    margin: 0 auto;
+    padding: 0 8px;
+}
+
+.trailer-layout {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(12px, 1.5vw, 20px);
+    align-items: stretch;
+}
+
+/* Video Side */
+.trailer-video-side {
+    flex: 1 1 70%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    max-height: 78vh;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin: 0 auto;
+}
+
+.video-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-main-display {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-main-display::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.video-title-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    opacity: 0.1;
+    pointer-events: none;
+    letter-spacing: 5px;
+    color: white;
+    z-index: 1;
+}
+
+.video-center-icons {
+    z-index: 2;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.center-icon {
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(3rem, 6vw, 5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0 1rem;
+}
+
+.center-icon.play {
+    color: white;
+    font-size: clamp(4rem, 8vw, 7rem);
+}
+
+.center-icon:hover {
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Header Overlay */
+.video-header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: clamp(14px, 2vw, 24px) clamp(16px, 2.5vw, 32px);
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.video-close-btn {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: background 0.2s;
+}
+
+.video-share-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.video-share-btn:hover {
+    opacity: 1;
+}
+
+/* Controls Bar */
+.video-controls-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.video-wrapper:hover .video-center-icons,
+.video-wrapper:hover .video-header-overlay,
+.video-wrapper:hover .video-controls-bar {
+    opacity: 1;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    position: relative;
+}
+
+.progress-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: var(--primary-color, #e50914);
+    border-radius: 2px;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.video-controls-bar:hover .progress-fill::after {
+    opacity: 1;
+}
+
+.controls-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.controls-left,
+.controls-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ctrl-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.8;
+    position: relative;
+    padding: 0;
+}
+
+.ctrl-btn:hover {
+    opacity: 1;
+}
+
+.time-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 0.5rem;
+}
+
+/* Interactions */
+.video-interactions-row {
+    padding-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
+/* Like/Dislike Group - Modern YouTube Style */
+.like-dislike-group {
+    display: inline-flex;
+    background: #272727;
+    border-radius: 20px;
+    height: 36px;
+    align-items: center;
+    overflow: hidden;
+}
+
+.like-btn,
+.dislike-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    height: 100%;
+    font-size: 0.95rem;
+    transition: background 0.2s ease;
+}
+
+.like-btn:hover,
+.dislike-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.like-btn i,
+.dislike-btn i {
+    font-size: 1.1rem;
+}
+
+.like-count {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.like-dislike-group .divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Buy Ticket Button */
+.interact-btn.buy-ticket {
+    background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+    border: none;
+    color: white;
+    padding: 0 1.4rem;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+    transition: padding 0.3s ease, width 0.3s ease;
+    overflow: hidden;
+    height: 40px;
+    position: relative;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+/* Ticket icon - always visible */
+.interact-btn.buy-ticket .ticket-icon {
+    display: inline-block;
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+    opacity: 1;
+}
+
+/* Plus icon - hidden by default, appears on hover */
+.interact-btn.buy-ticket .plus-icon {
+    display: inline-block;
+    width: 0;
+    opacity: 0;
+    margin-left: 0;
+    font-size: 1rem;
+    transition: width 0.3s ease, opacity 0.3s ease, margin-left 0.3s ease;
+}
+
+.interact-btn.buy-ticket:hover .plus-icon {
+    width: 1.2em;
+    opacity: 1;
+    margin-left: 0.5rem;
+}
+
+/* Prevent any other hover changes on buy-ticket button */
+.interact-btn.buy-ticket:hover {
+    background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+}
+
+/* IMDb Rating Display */
+.imdb-rating-display {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #f5c518;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0 0.5rem;
+}
+
+.imdb-rating-display i {
+    font-size: 1.1rem;
+}
+
+/* Rate Button */
+.interact-btn.rate-btn {
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #3ea6ff;
+    padding: 0 1.2rem;
+    border-radius: 25px;
+    transition: padding 0.3s ease;
+    height: 40px;
+    overflow: hidden;
+    font-weight: 600;
+}
+
+.interact-btn.rate-btn i:first-child {
+    font-size: 1rem;
+}
+
+/* Plus icon - hidden by default, appears on hover */
+.interact-btn.rate-btn .plus-icon {
+    display: inline-block;
+    width: 0;
+    opacity: 0;
+    margin-left: 0;
+    font-size: 1rem;
+    transition: width 0.3s ease, opacity 0.3s ease, margin-left 0.3s ease;
+}
+
+.interact-btn.rate-btn:hover .plus-icon {
+    width: 1.2em;
+    opacity: 1;
+    margin-left: 0.5rem;
+}
+
+/* Keep same design on hover - no background/border changes */
+.interact-btn.rate-btn:hover {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Comments Button */
+.interact-btn.comments {
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 0 1.2rem;
+    border-radius: 25px;
+    transition: padding 0.3s ease;
+    height: 40px;
+    overflow: hidden;
+}
+
+/* Plus icon - hidden by default, appears on hover */
+.interact-btn.comments .plus-icon {
+    display: inline-block;
+    width: 0;
+    opacity: 0;
+    margin-left: 0;
+    font-size: 1rem;
+    transition: width 0.3s ease, opacity 0.3s ease, margin-left 0.3s ease;
+}
+
+.interact-btn.comments:hover .plus-icon {
+    width: 1.2em;
+    opacity: 1;
+    margin-left: 0.5rem;
+}
+
+/* Keep same design on hover - no background/border changes */
+.interact-btn.comments:hover {
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.interact-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    height: 32px;
+}
+
+.interact-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.interact-btn.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.interact-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Sidebar Side */
+.trailer-sidebar-side {
+    flex: 0 0 clamp(350px, 30vw, 550px);
+    background: #111;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    /* Custom Scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.trailer-sidebar-side::-webkit-scrollbar {
+    width: 6px;
+}
+
+.trailer-sidebar-side::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.trailer-sidebar-side::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+.sidebar-header-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.sidebar-poster-wrap {
+    position: relative;
+    width: 80px;
+    aspect-ratio: 2/3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sidebar-poster-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-plus-btn {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.sidebar-text-info {
+    flex: 1;
+}
+
+.sidebar-text-info h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 0.25rem 0;
+}
+
+.sidebar-text-info p {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin: 0;
+}
+
+.sidebar-arrow-icon {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.sidebar-imdb-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sidebar-imdb-rating i {
+    color: #F5C518;
+    font-size: 0.95rem;
+}
+
+.sidebar-imdb-rating span {
+    color: #fff;
+}
+
+.sidebar-line {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 1.5rem 0;
+}
+
+.sidebar-description-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-description-area h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-description-area p {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+}
+
+/* Sidebar Action Button (Rate Movie style) */
+.sidebar-rate-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0 0;
+    width: 100%;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.sidebar-rate-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.sidebar-rate-btn i {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.sidebar-rate-btn:hover i {
+    color: white;
+}
+
+.sidebar-rate-btn span {
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .trailer-layout {
+        flex-direction: column;
+    }
+
+    .trailer-video-side {
+        width: 100%;
+    }
+
+    .trailer-sidebar-side {
+        width: 100%;
+    }
+}

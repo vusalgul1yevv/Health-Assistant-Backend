@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/guest/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - CineWire</title>
+    <style>
+        .otp-container {
+            display: none;
+            text-align: center;
+        }
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .otp-input {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #333;
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 8px;
+        }
+        .otp-input:focus {
+            border-color: #e50914;
+            outline: none;
+            background: #2a2a2a;
+        }
+        .timer-text {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .resend-link {
+            color: #e50914;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .resend-link.disabled {
+            color: #555;
+            pointer-events: none;
+            cursor: default;
+        }
+        /* Step transition */
+        .step-section {
+            transition: all 0.3s ease;
+        }
+        .hidden {
+            display: none !important;
+        }
+        /* Ensure OTP container is hidden initially */
+        #step2 {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+    <div layout:fragment="content">
+        <!-- Navbar from index.html -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar" style="z-index: 1000;">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <i class="bi bi-camera-reels-fill me-2"></i>
+                    <span class="brand-text">CineWire</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                         <li class="nav-item ms-3">
+                            <a href="/login" class="btn btn-primary btn-signin">Sign In</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="auth-overlay"></div>
+
+        <div class="auth-container">
+            <!-- LEFT SIDE: BENEFITS (FanRewards) -->
+            <div class="auth-benefits">
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <i class="bi bi-ticket-perforated-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Buy cinema tickets faster and easier</div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="bi bi-tags-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Access exclusive coupons and discounts</div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="bi bi-star-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Rate movies and share your reviews</div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="bi bi-wallet2 benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Track your tickets and savings in one place</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: FORM -->
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-title">Create Account</div>
+                    <div class="auth-subtitle">Join the ultimate cinema experience</div>
+                </div>
+
+                <!-- Alert Messages -->
+                <div th:if="${param.error}" class="alert alert-danger" th:text="${param.error}"></div>
+
+                <form id="registerForm" th:action="@{/register}" th:object="${user}" method="post">
+                    
+                    <!-- STEP 1: Details -->
+                    <div id="step1" class="step-section">
+                        <div class="form-group">
+                            <label class="form-label">Full Name / Username</label>
+                            <input type="text" id="usernameInput" class="form-control-dark" placeholder="Enter your username"
+                                th:field="*{username}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="emailInput" class="form-control-dark" placeholder="Enter your email" th:field="*{email}"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="passwordInput" class="form-control-dark" placeholder="Create a password"
+                                th:field="*{password}" required>
+                        </div>
+
+                        <button type="button" onclick="initiateOtp()" class="btn btn-auth">Next</button>
+                    </div>
+
+                    <!-- STEP 2: OTP -->
+                    <div id="step2" class="otp-container">
+                        <div style="margin-bottom: 20px;">
+                            <p>We sent a verification code to <br> <strong id="displayEmail" style="color: #fff;"></strong></p>
+                        </div>
+
+                        <div class="otp-inputs">
+                            <input type="text" class="otp-input" maxlength="1" pattern="\d*" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" pattern="\d*" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" pattern="\d*" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" pattern="\d*" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" pattern="\d*" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" pattern="\d*" inputmode="numeric">
+                        </div>
+                        
+                        <!-- Hidden Input for Full OTP -->
+                        <input type="hidden" name="otpCode" id="finalOtpInput">
+
+                        <div class="timer-text">
+                            Time remaining: <span id="timer">05:00</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-auth">Verify & Create Account</button>
+                        
+                        <div style="margin-top: 15px;">
+                            <a id="resendBtn" class="resend-link disabled" onclick="resendOtp()">Resend Code</a>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <a href="#" onclick="goBack()" style="font-size: 0.85rem; color: #808080;">
+                                <i class="bi bi-arrow-left"></i> Change Email / Back
+                            </a>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="auth-footer" id="footerLinks">
+                    Already have an account? <a href="/login">Sign In</a>
+                    <br><br>
+                    <a href="/" style="font-size: 0.85rem; color: #808080;"><i class="bi bi-arrow-left"></i>
+                        Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <div layout:fragment="scripts">
+    <script>
+        let passwordMemory = "";
+        let currentEmail = "";
+        let countdownInterval;
+        let timeLeft = 300; // 5 minutes in seconds
+
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const footerLinks = document.getElementById('footerLinks');
+        const displayEmail = document.getElementById('displayEmail');
+        const timerSpan = document.getElementById('timer');
+        const resendBtn = document.getElementById('resendBtn');
+        const inputs = document.querySelectorAll('.otp-input');
+        const registerForm = document.getElementById('registerForm');
+        
+        // OTP Input Logic
+        inputs.forEach((input, index) => {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace') {
+                    if (input.value === '' && index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                }
+            });
+            
+            input.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (isNaN(val)) {
+                    e.target.value = "";
+                    return;
+                }
+                if (val !== '') {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                }
+                updateFinalOtp();
+            });
+
+            // Paste Support
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pastedData = e.clipboardData.getData('text').slice(0, 6);
+                if (/^\d+$/.test(pastedData)) {
+                    pastedData.split('').forEach((char, i) => {
+                        if (inputs[i]) inputs[i].value = char;
+                    });
+                    updateFinalOtp();
+                    // Focus last filled
+                    const focusIndex = Math.min(pastedData.length, inputs.length) - 1;
+                    if(focusIndex >= 0) inputs[focusIndex].focus();
+                }
+            });
+        });
+
+        function updateFinalOtp() {
+            let otp = "";
+            inputs.forEach(inp => otp += inp.value);
+            document.getElementById('finalOtpInput').value = otp;
+        }
+
+        async function initiateOtp() {
+            console.log("initiateOtp called!"); // DEBUG LOG
+
+            const username = document.getElementById('usernameInput').value;
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            console.log("Values:", { username, email, password: "***" });
+
+            if (!username || !email || !password) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            // Store Password in Memory & Clear Input
+            passwordMemory = password;
+            
+            // Check if email changed
+            if (email !== currentEmail) {
+                console.log("Email changed, sending OTP to:", email);
+                
+                // Send OTP
+                try {
+                    const response = await fetch('/auth/send-otp', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: `email=${encodeURIComponent(email)}`
+                    });
+
+                    console.log("Response status:", response.status);
+
+                    if (!response.ok) {
+                        const err = await response.text(); 
+                        console.error("OTP Server Error:", err);
+                        alert("Failed to send OTP: " + err); // Show error to user
+                        return; // STOP execution here
+                    }
+                    
+                    const result = await response.json();
+                    console.log("OTP Sent Success:", result);
+
+                    currentEmail = email;
+                    startTimer();
+                } catch (error) {
+                    alert("Network Error: Could not reach OTP server. Check Console.");
+                    console.error("Fetch Error:", error);
+                    return; // STOP execution here
+                }
+            } else {
+                console.log("Email same, skipping send-otp");
+                if(timeLeft <= 0) startTimer();
+            }
+
+            // UI Transition (Only if no error)
+            console.log("Transitioning UI to Step 2");
+            document.getElementById('passwordInput').value = "";
+            document.getElementById('passwordInput').required = false;
+            displayEmail.textContent = email;
+            
+            // Force display change using style directly to avoid class issues
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+            document.getElementById('footerLinks').style.display = 'none';
+            
+            // Auto focus first OTP input
+            setTimeout(() => inputs[0].focus(), 100);
+        }
+
+        function goBack() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('footerLinks').style.display = 'block';
+            document.getElementById('passwordInput').required = true;
+            // Password input is already empty, user needs to re-enter if they want to submit
+        }
+
+        async function resendOtp() {
+            if (resendBtn.classList.contains('disabled')) return;
+            
+            try {
+                const response = await fetch('/auth/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `email=${encodeURIComponent(currentEmail)}`
+                });
+                
+                if (response.ok) {
+                    startTimer();
+                    alert("New code sent!");
+                }
+            } catch (e) {
+                alert("Failed to resend.");
+            }
+        }
+
+        function startTimer() {
+            timeLeft = 300; // Reset to 5 mins
+            resendBtn.classList.add('disabled');
+            
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                timerSpan.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    resendBtn.classList.remove('disabled');
+                    // Optional: redirect or invalidate UI
+                }
+            }, 1000);
+        }
+
+        // Form Submit Handler
+        registerForm.addEventListener('submit', (e) => {
+            // Restore password just before submit
+            if (document.getElementById('step2').style.display !== 'none') {
+                
+                // 1. Ensure OTP is fully collected from inputs
+                updateFinalOtp();
+                const otpVal = document.getElementById('finalOtpInput').value;
+                
+                // 2. Validate OTP length
+                if (!otpVal || otpVal.length < 6) {
+                    e.preventDefault();
+                    alert("Please enter the complete 6-digit code.");
+                    return;
+                }
+
+                // 3. Inject Password back
+                const pwdInput = document.getElementById('passwordInput');
+                if (!pwdInput.value) {
+                    pwdInput.value = passwordMemory;
+                }
+                pwdInput.required = true;
+                
+                console.log("Submitting form with OTP:", otpVal);
+            }
+        });
+
+    </script>
+    </div>
+
+</body>
+
+</html>

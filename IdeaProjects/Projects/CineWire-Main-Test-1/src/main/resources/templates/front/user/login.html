@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/user/layout}">
+
+<head>
+<<<<<<< HEAD
+    <title>Sign In - CineWire</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+=======
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - CineWire</title>
+</head>
+
+<body class="auth-body">
+    <div layout:fragment="content">
+        <!-- Navbar from index.html -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar" style="z-index: 1000;">
+            <div class="container">
+                <a class="navbar-brand" th:href="@{/user}">
+                    <i class="bi bi-camera-reels-fill me-2"></i>
+                    <span class="brand-text">CineWire</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/user#home}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/user#coupons}">Coupons</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/user#games}">Games</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/user#watchlist}">Watchlist</a>
+                        </li>
+                        <li class="nav-item ms-3">
+                            <a th:href="@{/user/dashboard}" class="nav-link"><i class="bi bi-person-circle" style="font-size: 1.5rem;"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+
+        <div class="auth-overlay"></div>
+
+        <div class="auth-container">
+            <!-- LEFT SIDE: BENEFITS (FanRewards) -->
+            <div class="auth-benefits">
+
+
+                <div class="benefits-grid">
+                    <!-- Item 1 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-ticket-perforated-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Buy cinema
+                            tickets faster and easier</div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-tags-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Access
+                            exclusive
+                            coupons and discounts</div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-star-fill benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Rate movies
+                            and
+                            share your reviews</div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="benefit-item">
+                        <i class="bi bi-wallet2 benefit-icon"></i>
+                        <div class="benefit-desc" style="font-size: 1.1rem; color: #fff; font-weight: 500;">Track your
+                            tickets and savings in one place</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: FORM -->
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-title">Sign In</div>
+                    <div class="auth-subtitle">Welcome back to CineWire</div>
+                </div>
+
+<<<<<<< HEAD
+                <form th:action="@{/user}">
+=======
+                <form th:action="@{/}">
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control-dark" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control-dark" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth">Sign In</button>
+                </form>
+
+                <div class="auth-footer">
+<<<<<<< HEAD
+                    Don't have an account? <a href="register.html">Create one</a>
+                    <br><br>
+                    <a href="index.html" style="font-size: 0.85rem; color: #808080;"><i class="bi bi-arrow-left"></i>
+=======
+                    Don't have an account? <a th:href="@{/register}">Create one</a>
+                    <br><br>
+                    <a th:href="@{/user}" style="font-size: 0.85rem; color: #808080;"><i class="bi bi-arrow-left"></i>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                        Back
+                        to Home</a>
+                </div>
+            </div>
+        </div>
+<<<<<<< HEAD
+
+
+    </div>
+</body>
+
+</html>
+=======
+    </div>
+
+</body>
+
+</html>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{front/user/layout}">
+
+<<<<<<< HEAD
+
+=======
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilet Satın Al - CineWire</title>
+</head>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+
+<body>
+    <div layout:fragment="content">
+        <!-- Ticket Purchase Modal -->
+        <div class="ticket-modal-overlay active" id="ticketModal">
+            <div class="ticket-modal">
+                <!-- Close Button -->
+<<<<<<< HEAD
+                <button class="ticket-modal-close" onclick="closeTicketModal()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+=======
+                <a th:href="@{/user/movie/{id}/trailer(id=${movie.id})}" class="ticket-modal-close">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+
+                <!-- Left Side - Movie Information -->
+                <div class="ticket-modal-left">
+                    <div class="ticket-movie-poster">
+<<<<<<< HEAD
+                        <img id="ticketPoster" th:src="${movie.posterUrl}" alt="Movie Poster">
+                    </div>
+                    <div class="ticket-movie-info">
+                        <h2 id="ticketMovieTitle" th:text="${movie.title}"></h2>
+                        <div class="ticket-movie-meta">
+                            <span><i class="bi bi-tag-fill" style="color: #e50914;"></i> <span id="ticketGenre"
+                                    th:text="${#strings.listJoin(movie.genres, ', ')}"></span></span>
+                            <span class="separator">.</span>
+                            <span><i class="bi bi-calendar-event-fill" style="color: #e50914;"></i> <span
+                                    id="ticketYear"
+                                    th:text="${#temporals.format(movie.releaseDate, 'yyyy')}"></span></span>
+                            <span class="separator">.</span>
+                            <span><i class="bi bi-star-fill" style="color: #fbbc04;"></i> <span id="ticketRating"
+                                    th:text="${movie.imdbRating}"></span></span>
+                            <span class="separator">.</span>
+                            <span><i class="bi bi-clock-fill" style="color: #e50914;"></i> <span id="ticketDuration"
+                                    th:text="${movie.durationMinutes + ' min'}"></span></span>
+                        </div>
+                        <div class="ticket-movie-description" id="ticketDescription" th:text="${movie.description}">
+=======
+                        <img id="ticketPoster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
+                    </div>
+                    <div class="ticket-movie-info">
+                        <h2 id="ticketMovieTitle" th:text="${movie.title}">Film adı</h2>
+                        <div class="ticket-movie-meta">
+                            <span><i class="bi bi-tag-fill"></i> <span id="ticketGenre"
+                                    th:text="${movie.genres != null && !movie.genres.isEmpty() ? movie.genres[0] : ''}">Janr</span></span>
+                            <span class="separator">•</span>
+                            <span><i class="bi bi-calendar-fill"></i> <span id="ticketYear"
+                                    th:text="${movie.releaseDate != null ? #temporals.format(movie.releaseDate, 'yyyy') : ''}">İl</span></span>
+                            <span class="separator">•</span>
+                            <span><i class="bi bi-star-fill" style="color: #f5c518;"></i> <span id="ticketRating"
+                                    th:text="${movie.imdbRating}">8.0</span></span>
+                            <span class="separator">•</span>
+                            <span><i class="bi bi-clock-fill"></i> <span id="ticketDuration"
+                                    th:text="${movie.durationMinutes} + ' min'">120 min</span></span>
+                        </div>
+                        <div class="ticket-movie-description" id="ticketDescription" th:text="${movie.description}">
+                            Film haqqında təsvir...
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Booking Interface -->
+                <div class="ticket-modal-right">
+<<<<<<< HEAD
+                    <!-- Step 1: Selection (Date, Time, Cinema) -->
+                    <div id="selectionStep">
+                        <!-- Date Selection -->
+                        <div class="booking-section">
+                            <h3 class="section-title"><i class="bi bi-calendar-check-fill" style="color: #e50914;"></i>
+                                Select Date</h3>
+                            <div class="date-selector" id="dateSelector">
+                                <!-- Dates will be dynamically generated -->
+                            </div>
+                        </div>
+
+                        <!-- Time Selection -->
+                        <div class="booking-section">
+                            <h3 class="section-title"><i class="bi bi-clock-fill" style="color: #e50914;"></i> Showtime
+                            </h3>
+                            <div class="time-selector" id="timeSelector">
+                                <!-- Times will be dynamically generated -->
+                            </div>
+                        </div>
+
+                        <!-- Cinema Selection -->
+                        <div class="booking-section">
+                            <h3 class="section-title"><i class="bi bi-geo-alt-fill" style="color: #e50914;"></i> Select
+                                Cinema</h3>
+                            <div class="cinema-selector" id="cinemaSelector">
+                                <!-- Cinemas will be dynamically generated -->
+                            </div>
+                        </div>
+
+                        <!-- Language Selection (Generated by JS based on cinema) -->
+                        <div class="language-selection-group" style="margin-top: 15px;">
+                            <!-- Creating containers for Dub/Sub if not already present in HTML (JS expects them) -->
+                            <!-- Creating them here to be safe -->
+                            <div style="margin-bottom: 10px;">
+                                <span
+                                    style="font-size: 0.9rem; color: #888; margin-bottom: 5px; display: block;">Dublyaj</span>
+                                <div id="dubLanguageSelector" class="language-selector"></div>
+                            </div>
+                            <div>
+                                <span
+                                    style="font-size: 0.9rem; color: #888; margin-bottom: 5px; display: block;">Altyazı</span>
+                                <div id="subLanguageSelector" class="language-selector"></div>
+=======
+                    <!-- Cinema Selection -->
+                    <div class="booking-section">
+                        <h3><i class="bi bi-geo-alt"></i> Kinoteatr seçin</h3>
+                        <div class="cinema-selector" id="cinemaSelector">
+                            <div th:each="cinema : ${cinemas}" class="cinema-card" th:text="${cinema.name}"
+                                th:data-cinema-name="${cinema.name}"
+                                onclick="selectCinema(this.getAttribute('data-cinema-name'), this)">
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                            </div>
+                        </div>
+                    </div>
+
+<<<<<<< HEAD
+                    <!-- Step 2: Seat Selection (This can be toggled via JS based on selections) -->
+                    <div id="seatStep" style="display: none;">
+                        <div class="booking-section">
+                            <h3 class="section-title"><i class="bi bi-grid-3x3-gap-fill" style="color: #e50914;"></i>
+                                Select Seat</h3>
+                            <div class="seat-selection-container">
+                                <div class="screen-label">
+                                    <div class="screen-label-text">SCREEN</div>
+                                    <div class="screen-visual"></div>
+                                </div>
+
+                                <div class="seat-map-wrapper">
+                                    <div class="seat-map" id="seatMap">
+                                        <!-- Seats will be dynamically generated -->
+                                    </div>
+=======
+                    <!-- Language & Format Selection -->
+                    <div class="booking-section">
+                        <h3><i class="bi bi-translate"></i> Dil və format</h3>
+
+                        <div class="language-format-wrapper">
+                            <div class="language-format-group" data-format="DUB">
+                                <div class="language-format-title">Dublaj</div>
+                                <div class="language-selector" id="dubLanguageSelector">
+                                    <div th:each="lang : ${languages}" class="language-pill" th:text="${lang}"
+                                        th:data-lang="${lang}"
+                                        onclick="selectLanguage('DUB', this.getAttribute('data-lang'), this)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="language-format-group" data-format="SUB">
+                                <div class="language-format-title">Altyazılı</div>
+                                <div class="language-selector" id="subLanguageSelector">
+                                    <div th:each="lang : ${languages}" class="language-pill" th:text="${lang}"
+                                        th:data-lang="${lang}"
+                                        onclick="selectLanguage('SUB', this.getAttribute('data-lang'), this)">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="scheduleSection" style="display: none;">
+                        <!-- Date Selection -->
+                        <div class="booking-section">
+                            <h3><i class="bi bi-calendar3"></i> Tarix Seçin</h3>
+                            <div class="date-selector" id="dateSelector">
+                                <div th:each="date : ${uniqueDates}" class="date-card" th:data-date-raw="${date}"
+                                    onclick="selectDate(this.getAttribute('data-date-raw'), this)">
+                                    <div class="date-card-day" th:text="${#temporals.dayOfWeekNameShort(date)}">Day
+                                    </div>
+                                    <div class="date-card-date" th:text="${#temporals.day(date)}">01</div>
+                                    <div class="date-card-month" th:text="${#temporals.monthNameShort(date)}">Jan</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Time Selection (Iterating real screenings) -->
+                        <div class="booking-section">
+                            <h3><i class="bi bi-clock"></i> Seans saatı</h3>
+                            <div class="time-selector" id="timeSelector">
+                                <div th:each="s : ${screenings}" class="time-card hidden-screening-card"
+                                    th:data-cinema="${s.cinema.name}" th:data-date="${s.startTime.toLocalDate()}"
+                                    th:data-lang="${s.language}"
+                                    th:data-format="${s.audioFormat == dubbedFormat ? 'DUB' : 'SUB'}"
+                                    th:data-price-std="${s.basePriceStandard}" th:data-price-vip="${s.basePriceVip}"
+                                    th:data-screening-id="${s.id}"
+                                    onclick="selectTime(this.getAttribute('data-screening-id'), this)">
+                                    <div class="time-text" th:text="${#temporals.format(s.startTime, 'HH:mm')}">10:00
+                                    </div>
+                                    <div class="price-text" th:text="${s.basePriceStandard} + ' ₼'">10 ₼</div>
+                                </div>
+                                <div id="noScreeningsMsg" style="display:none; color: #888;">Bu seçim üçün seans yoxdur.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seat Selection -->
+                        <div class="booking-section">
+                            <h3><i class="bi bi-grid-3x3-gap"></i> Yer seçin</h3>
+                            <div class="seat-selection-container">
+                                <div class="screen-label">
+                                    <div class="screen-label-text">Ekran</div>
+                                    <div class="screen-visual"></div>
+                                </div>
+
+                                <div class="seat-map" id="seatMap">
+                                    <!-- Seats will be dynamically generated via JS for now -->
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                                </div>
+
+                                <div class="seat-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-seat available"></div>
+<<<<<<< HEAD
+                                        <span>Available</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-seat selected"></div>
+                                        <span>Selected</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-seat taken"></div>
+                                        <span>Taken</span>
+=======
+                                        <span>boş</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-seat selected"></div>
+                                        <span>seçilmiş</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-seat taken"></div>
+                                        <span>dolmuş</span>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-seat vip"></div>
+                                        <span>VIP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+<<<<<<< HEAD
+                    <!-- Booking Summary Card -->
+                    <div class="booking-summary">
+                        <h4>Order Summary</h4>
+
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span class="label">Date:</span>
+                                <span class="value" id="summaryDate">-</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="label">Time:</span>
+                                <span class="value" id="summaryTime">-</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="label">Cinema:</span>
+                                <span class="value" id="summaryCinema">-</span>
+                            </div>
+                            <!-- Added Language to summary to match JS logic -->
+                            <div class="price-row">
+                                <span class="label">Lang:</span>
+                                <span class="value" id="summaryLanguage">-</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="label">Seat:</span>
+=======
+                    <!-- Booking Summary -->
+                    <div class="booking-summary">
+                        <h4>Sifariş xülasəsi</h4>
+
+                        <div class="summary-details mb-3">
+                            <div class="summary-item">
+                                <span class="label">Tarix:</span>
+                                <span class="value" id="summaryDate">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Seans saatı:</span>
+                                <span class="value" id="summaryTime">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Kinoteatr:</span>
+                                <span class="value" id="summaryCinema">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Dil:</span>
+                                <span class="value" id="summaryLanguage">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Yerlər:</span>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                                <span class="value" id="summarySeats">-</span>
+                            </div>
+                        </div>
+
+<<<<<<< HEAD
+                        <div class="price-total">
+                            <span class="price-total-label">CƏMİ:</span>
+                            <div class="price-total-amount">
+                                <span id="totalPrice">0</span>
+                                <span>₼</span>
+                            </div>
+=======
+                        <div class="selected-seats-list" id="selectedSeatsList" style="display: none;">
+                            <!-- Hidden, using summary-details instead -->
+                        </div>
+
+                        <div class="price-breakdown" id="priceBreakdown" style="display: none;">
+                            <div class="price-row">
+                                <span>Standart (<span id="standardCount">0</span>)</span>
+                                <span><span id="standardPrice">0</span>₼</span>
+                            </div>
+                            <div class="price-row" id="vipPriceRow" style="display: none;">
+                                <span>VIP (<span id="vipCount">0</span>)</span>
+                                <span><span id="vipPrice">0</span>₼</span>
+                            </div>
+                        </div>
+
+                        <div class="price-total">
+                            <span class="price-total-label">CƏMI:</span>
+                            <span class="price-total-amount"><span id="totalPrice">0</span>₼</span>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                        </div>
+
+                        <button class="btn-purchase" id="purchaseBtn" disabled onclick="completePurchase()">
+                            <i class="bi bi-ticket-perforated-fill"></i>
+<<<<<<< HEAD
+                            BUY TICKET
+=======
+                            <span>BİLET AL</span>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+<<<<<<< HEAD
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal-overlay" id="successModal">
+        <div class="success-modal">
+            <div class="success-icon">
+                <i class="bi bi-question-lg"></i>
+            </div>
+            <h2>Confirm Purchase</h2>
+            <p>Please review your booking details.</p>
+
+            <div class="success-details">
+                <div class="success-item">
+                    <span>Movie:</span>
+                    <strong id="successMovie">-</strong>
+                </div>
+                <div class="success-item">
+                    <span>Cinema:</span>
+                    <strong id="successCinema">-</strong>
+                </div>
+                <div class="success-item">
+                    <span>Date:</span>
+                    <strong id="successDate">-</strong>
+                </div>
+                <div class="success-item">
+                    <span>Time:</span>
+                    <strong id="successTime">-</strong>
+                </div>
+                <div class="success-item">
+                    <span>Seats:</span>
+                    <strong id="successSeats">-</strong>
+                </div>
+                <div class="success-item total">
+                    <span>Total Price:</span>
+                    <strong id="successTotal">-</strong>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeSuccessModal()">Cancel</button>
+                <button class="btn-confirm" onclick="confirmBooking()">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Injection Script -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const SERVER_SCREENINGS = [
+            /*[# th:each="s : ${screenings}"]*/
+            {
+                cinema: /*[[${s.cinema.name}]]*/ 'Cinema Name',
+                date: /*[[${s.startTime}]]*/ '2025-01-01',
+                formattedDate: /*[[${#temporals.format(s.startTime, 'yyyy-MM-dd')}]]*/ '2025-01-01',
+                time: /*[[${#temporals.format(s.startTime, 'HH:mm')}]]*/ '10:00',
+                language: /*[[${s.language}]]*/ 'EN',
+                format: /*[[${s.audioFormat}]]*/ '2D',
+                priceStandard: /*[[${s.basePriceStandard}]]*/ 10,
+                priceVip: /*[[${s.basePriceVip}]]*/ 15
+            },
+            /*[/]*/
+        ];
+        /*]]>*/
+    </script>
+
+    <!-- Ticket JavaScript -->
+    <script src="/front/js/ticket.js"></script>
+=======
+
+        <!-- Success Modal -->
+        <div class="success-modal-overlay" id="successModal">
+            <div class="success-modal">
+                <div class="success-icon">
+                    <i class="bi bi-question-lg"></i>
+                </div>
+                <h2>Sifarişi təsdiqlə</h2>
+                <p>Zəhmət olmasa sifariş məlumatlarını yoxlayın.</p>
+
+                <div class="success-details">
+                    <div class="success-item">
+                        <span>Film:</span>
+                        <strong id="successMovie">-</strong>
+                    </div>
+                    <div class="success-item">
+                        <span>Kinoteatr:</span>
+                        <strong id="successCinema">-</strong>
+                    </div>
+                    <div class="success-item">
+                        <span>Tarix:</span>
+                        <strong id="successDate">-</strong>
+                    </div>
+                    <div class="success-item">
+                        <span>Seans saatı:</span>
+                        <strong id="successTime">-</strong>
+                    </div>
+                    <div class="success-item">
+                        <span>Yerlər:</span>
+                        <strong id="successSeats">-</strong>
+                    </div>
+                    <div class="success-item total">
+                        <span>Ümumi qiymət:</span>
+                        <strong id="successTotal">-</strong>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-cancel" onclick="closeSuccessModal()">Ləğv et</button>
+                    <button class="btn-confirm" onclick="confirmBooking()">Təsdiqlə</button>
+                </div>
+            </div>
+        </div>
+        <!-- Data Injection Script -->
+        <script th:inline="javascript">
+            const CHECKOUT_URL = /*[[@{/user/checkout}]]*/ '/user/checkout';
+        </script>
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            const SERVER_SCREENINGS = [
+                /*[# th:each="s : ${screenings}"]*/
+                {
+                    cinema: /*[[${s.cinema.name}]]*/ 'Cinema Name',
+                    date: /*[[${s.startTime}]]*/ '2025-01-01',
+                    formattedDate: /*[[${#temporals.format(s.startTime, 'yyyy-MM-dd')}]]*/ '2025-01-01',
+                    time: /*[[${#temporals.format(s.startTime, 'HH:mm')}]]*/ '10:00',
+                    language: /*[[${s.language}]]*/ 'EN',
+                    format: /*[[${s.audioFormat}]]*/ '2D',
+                    priceStandard: /*[[${s.basePriceStandard}]]*/ 10,
+                    priceVip: /*[[${s.basePriceVip}]]*/ 15
+                },
+                /*[/]*/
+            ];
+            /*]]>*/
+        </script>
+
+        <!-- Ticket JavaScript -->
+        <script src="/front/js/ticket.js"></script>
+>>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
+    </div>
+</body>
+
+</html>
