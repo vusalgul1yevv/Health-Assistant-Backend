@@ -67,11 +67,12 @@ function openTicketModal(movieData = {}) {
     // Reset UI selections
     document.querySelectorAll('.date-card, .time-card, .cinema-card, .language-pill').forEach(el => el.classList.remove('active'));
 
-    // Clear language groups
     const dubContainer = document.getElementById('dubLanguageSelector');
     const subContainer = document.getElementById('subLanguageSelector');
-    if (dubContainer) dubContainer.innerHTML = '';
-    if (subContainer) subContainer.innerHTML = '';
+    if (!isThymeleafMode) {
+        if (dubContainer) dubContainer.innerHTML = '';
+        if (subContainer) subContainer.innerHTML = '';
+    }
 
     // Thymeleaf Mode Initialization
     if (isThymeleafMode) {
@@ -114,11 +115,12 @@ function resetBooking() {
     // Reset UI selections
     document.querySelectorAll('.date-card, .time-card, .cinema-card, .language-pill').forEach(el => el.classList.remove('active'));
 
-    // Clear language groups
     const dubContainer = document.getElementById('dubLanguageSelector');
     const subContainer = document.getElementById('subLanguageSelector');
-    if (dubContainer) dubContainer.innerHTML = '';
-    if (subContainer) subContainer.innerHTML = '';
+    if (!isThymeleafMode) {
+        if (dubContainer) dubContainer.innerHTML = '';
+        if (subContainer) subContainer.innerHTML = '';
+    }
 
     const scheduleSection = document.getElementById('scheduleSection');
     if (scheduleSection) scheduleSection.style.display = 'none';
@@ -381,7 +383,8 @@ function selectTime(screeningId, element) {
     // If time string is passed (Legacy mode), element is the card
 
     if (isThymeleafMode) {
-        selectedTime = element.textContent.trim();
+        const timeEl = element.querySelector('.time-text');
+        selectedTime = timeEl ? timeEl.textContent.trim() : element.textContent.trim();
         // Parse attributes for pricing
         const priceStd = parseFloat(element.getAttribute('data-price-std'));
         const priceVip = parseFloat(element.getAttribute('data-price-vip'));
@@ -707,15 +710,29 @@ function updateSummaryDetails() {
     if (summaryDate) summaryDate.textContent = selectedDate ? selectedDate.toLocaleDateString('az-AZ') : '-';
     if (summaryTime) summaryTime.textContent = selectedTime || '-';
     if (summaryCinema) summaryCinema.textContent = selectedCinema || '-';
-    if (summaryLanguage) summaryLanguage.textContent = selectedLanguage || '-';
+    if (summaryLanguage) summaryLanguage.textContent = formatLanguageLabel(selectedLanguage, selectedFormat) || '-';
 
     if (summarySeats) {
         if (selectedSeats.length > 0) {
-            summarySeats.textContent = selectedSeats.map(s => s.id).join(', ');
+            summarySeats.textContent = selectedSeats.map(s => `${s.row}-ci sıra ${s.seat}-cü yer`).join(', ');
         } else {
             summarySeats.textContent = '-';
         }
     }
+}
+
+function formatLanguageLabel(language, format) {
+    if (!language) return '';
+    const labelMap = {
+        AZ: 'Azərbaycanca',
+        EN: 'İngiliscə',
+        RU: 'Rusca',
+        TR: 'Türkcə'
+    };
+    const base = labelMap[language] || language;
+    if (format === 'SUB') return `${base} altyazılı`;
+    if (format === 'DUB') return `${base} dublaj`;
+    return base;
 }
 
 function updateSummary() {
@@ -803,11 +820,7 @@ function completePurchase() {
             body: JSON.stringify(bookingReq)
         }).then(res => {
             if (res.ok) {
-<<<<<<< HEAD
-                window.location.href = 'checkout.html';
-=======
                 window.location.href = (typeof CHECKOUT_URL !== 'undefined') ? CHECKOUT_URL : 'checkout.html';
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
             } else {
                 alert('Sifariş yaradılarkən xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.');
             }
@@ -818,11 +831,7 @@ function completePurchase() {
             alert('Sifariş xətası.');
         });
     } else {
-<<<<<<< HEAD
-        window.location.href = 'checkout.html';
-=======
         window.location.href = (typeof CHECKOUT_URL !== 'undefined') ? CHECKOUT_URL : 'checkout.html';
->>>>>>> 2246e70 (Admin dashboard and user dashboard design and functionalities added)
     }
 }
 

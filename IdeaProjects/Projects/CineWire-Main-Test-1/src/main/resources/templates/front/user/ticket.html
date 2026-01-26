@@ -9,46 +9,21 @@
 
 <body>
     <div layout:fragment="content">
-        <!-- Ticket Purchase Modal -->
         <div class="ticket-modal-overlay active" id="ticketModal">
             <div class="ticket-modal">
-                <!-- Close Button -->
-                <button class="ticket-modal-close" onclick="closeTicketModal()">
-                    <i class="bi bi-x-lg"></i>
-                </button>
                 <a th:href="@{/user/movie/{id}/trailer(id=${movie.id})}" class="ticket-modal-close">
                     <i class="bi bi-x-lg"></i>
                 </a>
 
-                <!-- Left Side - Movie Information -->
                 <div class="ticket-modal-left">
                     <div class="ticket-movie-poster">
-                        <img id="ticketPoster" th:src="${movie.posterUrl}" alt="Movie Poster">
-                    </div>
-                    <div class="ticket-movie-info">
-                        <h2 id="ticketMovieTitle" th:text="${movie.title}"></h2>
-                        <div class="ticket-movie-meta">
-                            <span><i class="bi bi-tag-fill" style="color: #e50914;"></i> <span id="ticketGenre"
-                                    th:text="${#strings.listJoin(movie.genres, ', ')}"></span></span>
-                            <span class="separator">.</span>
-                            <span><i class="bi bi-calendar-event-fill" style="color: #e50914;"></i> <span
-                                    id="ticketYear"
-                                    th:text="${#temporals.format(movie.releaseDate, 'yyyy')}"></span></span>
-                            <span class="separator">.</span>
-                            <span><i class="bi bi-star-fill" style="color: #fbbc04;"></i> <span id="ticketRating"
-                                    th:text="${movie.imdbRating}"></span></span>
-                            <span class="separator">.</span>
-                            <span><i class="bi bi-clock-fill" style="color: #e50914;"></i> <span id="ticketDuration"
-                                    th:text="${movie.durationMinutes + ' min'}"></span></span>
-                        </div>
-                        <div class="ticket-movie-description" id="ticketDescription" th:text="${movie.description}">
                         <img id="ticketPoster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
                     </div>
                     <div class="ticket-movie-info">
                         <h2 id="ticketMovieTitle" th:text="${movie.title}">Film adı</h2>
                         <div class="ticket-movie-meta">
                             <span><i class="bi bi-tag-fill"></i> <span id="ticketGenre"
-                                    th:text="${movie.genres != null && !movie.genres.isEmpty() ? movie.genres[0] : ''}">Janr</span></span>
+                                    th:text="${#strings.listJoin(movie.genres, ', ')}">Janr</span></span>
                             <span class="separator">•</span>
                             <span><i class="bi bi-calendar-fill"></i> <span id="ticketYear"
                                     th:text="${movie.releaseDate != null ? #temporals.format(movie.releaseDate, 'yyyy') : ''}">İl</span></span>
@@ -65,9 +40,7 @@
                     </div>
                 </div>
 
-                <!-- Right Side - Booking Interface -->
                 <div class="ticket-modal-right">
-                    <!-- Cinema Selection -->
                     <div class="booking-section">
                         <h3><i class="bi bi-geo-alt"></i> Kinoteatr seçin</h3>
                         <div class="cinema-selector" id="cinemaSelector">
@@ -78,26 +51,8 @@
                         </div>
                     </div>
 
-                    <!-- Step 2: Seat Selection (This can be toggled via JS based on selections) -->
-                    <div id="seatStep" style="display: none;">
-                        <div class="booking-section">
-                            <h3 class="section-title"><i class="bi bi-grid-3x3-gap-fill" style="color: #e50914;"></i>
-                                Select Seat</h3>
-                            <div class="seat-selection-container">
-                                <div class="screen-label">
-                                    <div class="screen-label-text">SCREEN</div>
-                                    <div class="screen-visual"></div>
-                                </div>
-
-                                <div class="seat-map-wrapper">
-                                    <div class="seat-map" id="seatMap">
-                                        <!-- Seats will be dynamically generated -->
-                                    </div>
-
-                    <!-- Language & Format Selection -->
                     <div class="booking-section">
                         <h3><i class="bi bi-translate"></i> Dil və format</h3>
-
                         <div class="language-format-wrapper">
                             <div class="language-format-group" data-format="DUB">
                                 <div class="language-format-title">Dublaj</div>
@@ -121,21 +76,20 @@
                     </div>
 
                     <div id="scheduleSection" style="display: none;">
-                        <!-- Date Selection -->
                         <div class="booking-section">
                             <h3><i class="bi bi-calendar3"></i> Tarix Seçin</h3>
                             <div class="date-selector" id="dateSelector">
                                 <div th:each="date : ${uniqueDates}" class="date-card" th:data-date-raw="${date}"
                                     onclick="selectDate(this.getAttribute('data-date-raw'), this)">
-                                    <div class="date-card-day" th:text="${#temporals.dayOfWeekNameShort(date)}">Day
-                                    </div>
+                                    <div class="date-card-day"
+                                        th:text="${#temporals.format(date, 'EEE', azLocale)}">Day</div>
                                     <div class="date-card-date" th:text="${#temporals.day(date)}">01</div>
-                                    <div class="date-card-month" th:text="${#temporals.monthNameShort(date)}">Jan</div>
+                                    <div class="date-card-month"
+                                        th:text="${#temporals.format(date, 'MMM', azLocale)}">Jan</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Time Selection (Iterating real screenings) -->
                         <div class="booking-section">
                             <h3><i class="bi bi-clock"></i> Seans saatı</h3>
                             <div class="time-selector" id="timeSelector">
@@ -148,14 +102,12 @@
                                     onclick="selectTime(this.getAttribute('data-screening-id'), this)">
                                     <div class="time-text" th:text="${#temporals.format(s.startTime, 'HH:mm')}">10:00
                                     </div>
-                                    <div class="price-text" th:text="${s.basePriceStandard} + ' ₼'">10 ₼</div>
                                 </div>
                                 <div id="noScreeningsMsg" style="display:none; color: #888;">Bu seçim üçün seans yoxdur.
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Seat Selection -->
                         <div class="booking-section">
                             <h3><i class="bi bi-grid-3x3-gap"></i> Yer seçin</h3>
                             <div class="seat-selection-container">
@@ -164,22 +116,11 @@
                                     <div class="screen-visual"></div>
                                 </div>
 
-                                <div class="seat-map" id="seatMap">
-                                    <!-- Seats will be dynamically generated via JS for now -->
-                                </div>
+                                <div class="seat-map" id="seatMap"></div>
 
                                 <div class="seat-legend">
                                     <div class="legend-item">
                                         <div class="legend-seat available"></div>
-                                        <span>Available</span>
-                                    </div>
-                                    <div class="legend-item">
-                                        <div class="legend-seat selected"></div>
-                                        <span>Selected</span>
-                                    </div>
-                                    <div class="legend-item">
-                                        <div class="legend-seat taken"></div>
-                                        <span>Taken</span>
                                         <span>boş</span>
                                     </div>
                                     <div class="legend-item">
@@ -199,34 +140,8 @@
                         </div>
                     </div>
 
-                    <!-- Booking Summary Card -->
-                    <div class="booking-summary">
-                        <h4>Order Summary</h4>
-
-                        <div class="price-breakdown">
-                            <div class="price-row">
-                                <span class="label">Date:</span>
-                                <span class="value" id="summaryDate">-</span>
-                            </div>
-                            <div class="price-row">
-                                <span class="label">Time:</span>
-                                <span class="value" id="summaryTime">-</span>
-                            </div>
-                            <div class="price-row">
-                                <span class="label">Cinema:</span>
-                                <span class="value" id="summaryCinema">-</span>
-                            </div>
-                            <!-- Added Language to summary to match JS logic -->
-                            <div class="price-row">
-                                <span class="label">Lang:</span>
-                                <span class="value" id="summaryLanguage">-</span>
-                            </div>
-                            <div class="price-row">
-                                <span class="label">Seat:</span>
-                    <!-- Booking Summary -->
                     <div class="booking-summary">
                         <h4>Sifariş xülasəsi</h4>
-
                         <div class="summary-details mb-3">
                             <div class="summary-item">
                                 <span class="label">Tarix:</span>
@@ -250,15 +165,7 @@
                             </div>
                         </div>
 
-                        <div class="price-total">
-                            <span class="price-total-label">CƏMİ:</span>
-                            <div class="price-total-amount">
-                                <span id="totalPrice">0</span>
-                                <span>₼</span>
-                            </div>
-                        <div class="selected-seats-list" id="selectedSeatsList" style="display: none;">
-                            <!-- Hidden, using summary-details instead -->
-                        </div>
+                        <div class="selected-seats-list" id="selectedSeatsList" style="display: none;"></div>
 
                         <div class="price-breakdown" id="priceBreakdown" style="display: none;">
                             <div class="price-row">
@@ -272,22 +179,19 @@
                         </div>
 
                         <div class="price-total">
-                            <span class="price-total-label">CƏMI:</span>
+                            <span class="price-total-label">CƏMİ:</span>
                             <span class="price-total-amount"><span id="totalPrice">0</span>₼</span>
                         </div>
 
                         <button class="btn-purchase" id="purchaseBtn" disabled onclick="completePurchase()">
                             <i class="bi bi-ticket-perforated-fill"></i>
-                            BUY TICKET
                             <span>BİLET AL</span>
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-        <!-- Success Modal -->
         <div class="success-modal-overlay" id="successModal">
             <div class="success-modal">
                 <div class="success-icon">
@@ -329,7 +233,7 @@
                 </div>
             </div>
         </div>
-        <!-- Data Injection Script -->
+
         <script th:inline="javascript">
             const CHECKOUT_URL = /*[[@{/user/checkout}]]*/ '/user/checkout';
         </script>
@@ -352,7 +256,6 @@
             /*]]>*/
         </script>
 
-        <!-- Ticket JavaScript -->
         <script src="/front/js/ticket.js"></script>
     </div>
 </body>

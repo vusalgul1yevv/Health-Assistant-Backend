@@ -96,10 +96,11 @@
                             <div class="date-selector" id="dateSelector">
                                 <div th:each="date : ${uniqueDates}" class="date-card" th:data-date-raw="${date}"
                                     onclick="selectDate(this.getAttribute('data-date-raw'), this)">
-                                    <div class="date-card-day" th:text="${#temporals.dayOfWeekNameShort(date)}">Day
-                                    </div>
+                                    <div class="date-card-day"
+                                        th:text="${#temporals.format(date, 'EEE', azLocale)}">Day</div>
                                     <div class="date-card-date" th:text="${#temporals.day(date)}">01</div>
-                                    <div class="date-card-month" th:text="${#temporals.monthNameShort(date)}">Jan</div>
+                                    <div class="date-card-month"
+                                        th:text="${#temporals.format(date, 'MMM', azLocale)}">Jan</div>
                                 </div>
                             </div>
                         </div>
@@ -117,7 +118,6 @@
                                     onclick="selectTime(this.getAttribute('data-screening-id'), this)">
                                     <div class="time-text" th:text="${#temporals.format(s.startTime, 'HH:mm')}">10:00
                                     </div>
-                                    <div class="price-text" th:text="${s.basePriceStandard} + ' ₼'">10 ₼</div>
                                 </div>
                                 <div id="noScreeningsMsg" style="display:none; color: #888;">Bu seçim üçün seans yoxdur.
                                 </div>
@@ -203,7 +203,7 @@
                         </div>
 
                         <div class="price-total">
-                            <span class="price-total-label">CƏMI:</span>
+                            <span class="price-total-label">CƏMİ:</span>
                             <span class="price-total-amount"><span id="totalPrice">0</span>₼</span>
                         </div>
 

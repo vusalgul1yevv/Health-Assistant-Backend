@@ -21,12 +21,12 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         
         if (authentication != null && authentication.isAuthenticated()) {
-            Set<String> roles = AuthorityUtils.authorityListToSet(authentication.getAuthorities());
+            Set<String> roles = normalizeRoles(AuthorityUtils.authorityListToSet(authentication.getAuthorities()));
             
-            if (roles.contains("ROLE_ADMIN")) {
+            if (roles.contains("ADMIN")) {
                 response.sendRedirect("/admin/");
                 return;
-            } else if (roles.contains("ROLE_USER")) {
+            } else if (roles.contains("USER")) {
                 response.sendRedirect("/user/");
                 return;
             }
@@ -34,5 +34,17 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
         
         // Fallback for other cases (or if not authenticated but denied for some reason)
         response.sendRedirect("/"); 
+    }
+
+    private Set<String> normalizeRoles(Set<String> roles) {
+        return roles.stream()
+                .map(role -> {
+                    String normalized = role;
+                    while (normalized.startsWith("ROLE_")) {
+                        normalized = normalized.substring(5);
+                    }
+                    return normalized;
+                })
+                .collect(java.util.stream.Collectors.toSet());
     }
 }

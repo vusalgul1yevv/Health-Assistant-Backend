@@ -54,6 +54,8 @@ public class SecurityConfig {
                         // 👑 ADMIN → Only ADMIN
                         .requestMatchers("/admin/**")
                         .hasRole("ADMIN")
+                        .requestMatchers("/dashboard/**")
+                        .hasRole("ADMIN")
 
                         // 👤 USER → USER + ADMIN (Admin can view user pages)
                         .requestMatchers("/user/**")

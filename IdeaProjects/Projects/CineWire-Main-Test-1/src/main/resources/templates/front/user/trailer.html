@@ -67,18 +67,159 @@
                                 <i class="bi bi-plus-lg plus-icon"></i>
                             </button>
                             <div class="like-dislike-group">
-                                <button class="like-btn">
-                                    <i class="bi bi-hand-thumbs-up"></i>
-                                    <span class="like-count" th:text="${movie.likeCount}">7.6K</span>
-                                </button>
+                                <form th:action="@{/user/movie/{id}/reaction(id=${movie.id})}" method="post"
+                                      style="display:flex; align-items:center;">
+                                    <input type="hidden" name="type" value="LIKE"/>
+                                    <button type="submit" class="like-btn auth-action"
+                                            th:classappend="${userReaction != null and userReaction.name() == 'LIKE'} ? 'active' : ''">
+                                        <i class="bi" th:classappend="${userReaction != null and userReaction.name() == 'LIKE'} ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'"></i>
+                                        <span class="like-count" th:text="${movie.likeCount}">7.6K</span>
+                                    </button>
+                                </form>
                                 <div class="divider"></div>
-                                <button class="dislike-btn">
-                                    <i class="bi bi-hand-thumbs-down"></i>
-                                </button>
+                                <form th:action="@{/user/movie/{id}/reaction(id=${movie.id})}" method="post"
+                                      style="display:flex; align-items:center;">
+                                    <input type="hidden" name="type" value="DISLIKE"/>
+                                    <button type="submit" class="dislike-btn auth-action"
+                                            th:classappend="${userReaction != null and userReaction.name() == 'DISLIKE'} ? 'active' : ''">
+                                        <i class="bi" th:classappend="${userReaction != null and userReaction.name() == 'DISLIKE'} ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down'"></i>
+                                        <span class="like-count" th:text="${movie.dislikeCount}">1.2K</span>
+                                    </button>
+                                </form>
                             </div>
                             <div class="view-count-badge">
                                 <i class="bi bi-eye-fill"></i>
                                 <span th:text="${movie.viewCount} + ' views'">1.2K views</span>
+                            </div>
+                        </div>
+
+                        <div class="comments-section" id="commentsSection">
+                            <div class="comments-header">
+                                <h3>Comments</h3>
+                            </div>
+
+                            <div class="comment-form-wrapper">
+                                <form th:action="@{/user/movie/{id}/comment(id=${movie.id})}"
+                                      method="post" class="comment-form">
+                                    <div class="comment-avatar">
+                                        <i class="bi bi-person-circle"></i>
+                                    </div>
+                                    <div class="comment-form-body">
+                                        <div class="comment-form-user" th:text="${currentUserName}">User</div>
+                                        <textarea class="comment-input" name="content" rows="3" maxlength="2000" required
+                                                  placeholder="Write your comment..."></textarea>
+                                        <div class="comment-form-actions">
+                                            <button type="submit" class="comment-submit-btn">Send</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="comment-list">
+                                <div class="comment-item" th:each="comment : ${comments}">
+                                    <div class="comment-main">
+                                        <div class="comment-avatar">
+                                            <i class="bi bi-person-circle"></i>
+                                        </div>
+                                        <div class="comment-body">
+                                            <div class="comment-username" th:text="${comment.user.username}">User</div>
+                                            <div class="comment-text" th:text="${comment.content}">Comment</div>
+                                        </div>
+                                        <div class="comment-actions">
+                                            <div class="comment-reaction-group">
+                                                <form th:action="@{/user/comment/{commentId}/reaction(commentId=${comment.id})}"
+                                                      method="post">
+                                                    <input type="hidden" name="type" value="LIKE"/>
+                                                    <input type="hidden" name="movieId" th:value="${movie.id}"/>
+                                                    <button type="submit" class="comment-like-btn"
+                                                            th:classappend="${commentReactions != null and commentReactions[comment.id] != null and commentReactions[comment.id].name() == 'LIKE'} ? 'active' : ''">
+                                                        <i class="bi" th:classappend="${commentReactions != null and commentReactions[comment.id] != null and commentReactions[comment.id].name() == 'LIKE'} ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'"></i>
+                                                        <span th:text="${comment.likeCount}">0</span>
+                                                    </button>
+                                                </form>
+                                                <div class="comment-divider"></div>
+                                                <form th:action="@{/user/comment/{commentId}/reaction(commentId=${comment.id})}"
+                                                      method="post">
+                                                    <input type="hidden" name="type" value="DISLIKE"/>
+                                                    <input type="hidden" name="movieId" th:value="${movie.id}"/>
+                                                    <button type="submit" class="comment-dislike-btn"
+                                                            th:classappend="${commentReactions != null and commentReactions[comment.id] != null and commentReactions[comment.id].name() == 'DISLIKE'} ? 'active' : ''">
+                                                        <i class="bi" th:classappend="${commentReactions != null and commentReactions[comment.id] != null and commentReactions[comment.id].name() == 'DISLIKE'} ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down'"></i>
+                                                        <span th:text="${comment.dislikeCount}">0</span>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            <button type="button" class="comment-reply-btn"
+                                                    th:attr="data-target='reply-form-' + ${comment.id}">Reply</button>
+                                            <form th:if="${currentUserId != null and comment.user.id == currentUserId}"
+                                                  th:action="@{/user/comment/{commentId}/delete(commentId=${comment.id})}"
+                                                  method="post" style="display: inline;">
+                                                <input type="hidden" name="movieId" th:value="${movie.id}"/>
+                                                <button type="submit" class="comment-delete-btn" onclick="return confirm('Bu commenti silmək istədiyinizə əminsiniz?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="comment-reply-form" th:id="'reply-form-' + ${comment.id}">
+                                        <form th:action="@{/user/movie/{id}/comment(id=${movie.id})}" method="post">
+                                            <input type="hidden" name="parentId" th:value="${comment.id}"/>
+                                            <textarea class="comment-input" name="content" rows="2" maxlength="2000" required
+                                                      placeholder="Write a reply..."></textarea>
+                                            <div class="comment-form-actions">
+                                                <button type="submit" class="comment-submit-btn">Reply</button>
+                                            </div>
+                                        </form>
+                                    </div>
+
+                                    <div class="comment-replies" th:if="${comment.replies != null and !comment.replies.isEmpty()}">
+                                        <div class="comment-item reply" th:each="reply : ${comment.replies}">
+                                            <div class="comment-main">
+                                                <div class="comment-avatar">
+                                                    <i class="bi bi-person-circle"></i>
+                                                </div>
+                                                <div class="comment-body">
+                                                    <div class="comment-username" th:text="${reply.user.username}">User</div>
+                                                    <div class="comment-text" th:text="${reply.content}">Reply</div>
+                                                </div>
+                                                <div class="comment-actions">
+                                                    <div class="comment-reaction-group">
+                                                        <form th:action="@{/user/comment/{commentId}/reaction(commentId=${reply.id})}"
+                                                              method="post">
+                                                            <input type="hidden" name="type" value="LIKE"/>
+                                                            <input type="hidden" name="movieId" th:value="${movie.id}"/>
+                                                            <button type="submit" class="comment-like-btn"
+                                                                    th:classappend="${commentReactions != null and commentReactions[reply.id] != null and commentReactions[reply.id].name() == 'LIKE'} ? 'active' : ''">
+                                                                <i class="bi" th:classappend="${commentReactions != null and commentReactions[reply.id] != null and commentReactions[reply.id].name() == 'LIKE'} ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'"></i>
+                                                                <span th:text="${reply.likeCount}">0</span>
+                                                            </button>
+                                                        </form>
+                                                        <div class="comment-divider"></div>
+                                                        <form th:action="@{/user/comment/{commentId}/reaction(commentId=${reply.id})}"
+                                                              method="post">
+                                                            <input type="hidden" name="type" value="DISLIKE"/>
+                                                            <input type="hidden" name="movieId" th:value="${movie.id}"/>
+                                                            <button type="submit" class="comment-dislike-btn"
+                                                                    th:classappend="${commentReactions != null and commentReactions[reply.id] != null and commentReactions[reply.id].name() == 'DISLIKE'} ? 'active' : ''">
+                                                                <i class="bi" th:classappend="${commentReactions != null and commentReactions[reply.id] != null and commentReactions[reply.id].name() == 'DISLIKE'} ? 'bi-hand-thumbs-down-fill' : 'bi-hand-thumbs-down'"></i>
+                                                                <span th:text="${reply.dislikeCount}">0</span>
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                    <form th:if="${currentUserId != null and reply.user.id == currentUserId}"
+                                                          th:action="@{/user/comment/{commentId}/delete(commentId=${reply.id})}"
+                                                          method="post" style="display: inline;">
+                                                        <input type="hidden" name="movieId" th:value="${movie.id}"/>
+                                                        <button type="submit" class="comment-delete-btn" onclick="return confirm('Bu commenti silmək istədiyinizə əminsiniz?')">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -120,39 +261,56 @@
     </div>
 
 
-    <!-- Minimal JS for URL param parsing (will be replaced by Thymeleaf) -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-
-        });
-    </script>
-
-    <script>
-        // Init logic for trailer page
         document.addEventListener('DOMContentLoaded', () => {
-            // Rate Button Logic (Demo)
             const rateBtn = document.getElementById('rateMovieBtn');
             if (rateBtn) {
                 rateBtn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    // In a real app, this would open a rating modal
-                    // For now, let's toggle the icon to filled to show "Rated" state
                     const icon = rateBtn.querySelector('i');
                     if (icon.classList.contains('bi-star')) {
                         icon.classList.replace('bi-star', 'bi-star-fill');
-                        icon.style.color = '#F5C518'; // Gold
+                        icon.style.color = '#F5C518';
                         rateBtn.querySelector('span').textContent = 'Rated';
                     } else {
                         icon.classList.replace('bi-star-fill', 'bi-star');
-                        icon.style.color = ''; // Reset
+                        icon.style.color = '';
                         rateBtn.querySelector('span').textContent = 'Rate Movie';
                     }
                 });
             }
 
-            // Sync Sidebar Height with Video
-            function syncSidebarHeight() {
-                const videoSide = document.querySelector('.trailer-video-side'); // Use the full video side height
+            const commentButton = document.querySelector('.interact-btn.comments');
+            if (commentButton) {
+                commentButton.addEventListener('click', (e) => {
+                    const section = document.getElementById('commentsSection');
+                    if (section) {
+                        e.preventDefault();
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        const input = section.querySelector('.comment-input');
+                        if (input) input.focus();
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                const replyBtn = e.target.closest('.comment-reply-btn[data-target]');
+                if (replyBtn) {
+                    e.preventDefault();
+                    const targetId = replyBtn.getAttribute('data-target');
+                    const form = targetId ? document.getElementById(targetId) : null;
+                    if (form) {
+                        form.classList.toggle('active');
+                        if (form.classList.contains('active')) {
+                            const input = form.querySelector('.comment-input');
+                            if (input) input.focus();
+                        }
+                    }
+                }
+            });
+
+            const syncSidebarHeight = () => {
+                const videoSide = document.querySelector('.trailer-video-side');
                 const sidebar = document.querySelector('.trailer-sidebar-side');
 
                 if (videoSide && sidebar && window.innerWidth > 992) {
@@ -163,9 +321,8 @@
                     sidebar.style.height = 'auto';
                     sidebar.style.overflowY = 'visible';
                 }
-            }
+            };
 
-            // Run on load and resize
             syncSidebarHeight();
             window.addEventListener('resize', syncSidebarHeight);
         });

@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "comments")
@@ -30,6 +32,19 @@ private Movie movie;
 
 @Column(name = "content",nullable = false,length = 2000)
 private String content;
+
+@ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "parent_id")
+private Comment parent;
+
+@OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, orphanRemoval = true)
+private List<Comment> replies = new ArrayList<>();
+
+@Column(name = "like_count", nullable = false)
+private int likeCount = 0;
+
+@Column(name = "dislike_count", nullable = false)
+private int dislikeCount = 0;
 
 @Column(name = "created_at", nullable = false)
 private LocalDateTime createdAt;

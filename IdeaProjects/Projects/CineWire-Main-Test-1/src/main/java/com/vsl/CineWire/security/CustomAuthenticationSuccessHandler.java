@@ -16,14 +16,26 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
-        Set<String> roles = AuthorityUtils.authorityListToSet(authentication.getAuthorities());
+        Set<String> roles = normalizeRoles(AuthorityUtils.authorityListToSet(authentication.getAuthorities()));
 
-        if (roles.contains("ROLE_ADMIN")) {
+        if (roles.contains("ADMIN")) {
             response.sendRedirect("/admin/");
-        } else if (roles.contains("ROLE_USER")) {
+        } else if (roles.contains("USER")) {
             response.sendRedirect("/user/");
         } else {
             response.sendRedirect("/");
         }
+    }
+
+    private Set<String> normalizeRoles(Set<String> roles) {
+        return roles.stream()
+                .map(role -> {
+                    String normalized = role;
+                    while (normalized.startsWith("ROLE_")) {
+                        normalized = normalized.substring(5);
+                    }
+                    return normalized;
+                })
+                .collect(java.util.stream.Collectors.toSet());
     }
 }

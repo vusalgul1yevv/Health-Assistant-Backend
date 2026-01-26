@@ -92,22 +92,26 @@ public class MovieServiceImpl implements MovieService {
     private MovieDTO mapToDtoWithRedisCounts(Movie movie) {
         MovieDTO dto = modelMapper.map(movie, MovieDTO.class);
         dto.setViewCount(movie.getViewCount());
+        dto.setLikeCount(movie.getLikeCount());
+        dto.setDislikeCount(movie.getDislikeCount());
         
         try {
             String likeKey = KEY_PREFIX + movie.getId() + KEY_LIKES;
-            // Redis is Truth for reads if key exists
             Object cachedLikes = redisTemplate.opsForValue().get(likeKey);
             if (cachedLikes != null) {
                 dto.setLikeCount(Integer.parseInt(cachedLikes.toString()));
+            } else {
+                redisTemplate.opsForValue().set(likeKey, String.valueOf(dto.getLikeCount()));
             }
 
             String dislikeKey = KEY_PREFIX + movie.getId() + KEY_DISLIKES;
             Object cachedDislikes = redisTemplate.opsForValue().get(dislikeKey);
             if (cachedDislikes != null) {
                 dto.setDislikeCount(Integer.parseInt(cachedDislikes.toString()));
+            } else {
+                redisTemplate.opsForValue().set(dislikeKey, String.valueOf(dto.getDislikeCount()));
             }
         } catch (Exception e) {
-            // Fallback to DB value (already mapped)
         }
         
         return dto;
@@ -131,4 +135,3 @@ public class MovieServiceImpl implements MovieService {
                 + "?autoplay=1&mute=1&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&disablekb=0&fs=1&controls=1";
     }
 }
-
