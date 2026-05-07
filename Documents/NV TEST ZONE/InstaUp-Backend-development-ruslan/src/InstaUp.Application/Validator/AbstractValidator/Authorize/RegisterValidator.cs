@@ -1,9 +1,8 @@
-﻿
+
 
 using InstaUp.Application.Repository;
 using InstaUp.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
-using System.Data.Entity;
 using System.Diagnostics.Metrics;
 
 namespace InstaUp.Application.Validator.AbstractValidator.Authorize;

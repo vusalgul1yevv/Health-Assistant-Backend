@@ -1,5 +1,4 @@
-﻿using InstaUp.Application.Validator;
-using Microsoft.AspNet.Identity;
+using InstaUp.Application.Validator;
 using Microsoft.AspNetCore.Http;
 
 namespace InstaUp.Infrastructure.Services
@@ -74,7 +73,7 @@ namespace InstaUp.Infrastructure.Services
 
         public async Task<AppUser> UserDashboard()
         {
-            var userId = httpContextAccessor?.HttpContext?.User?.Identity?.GetUserId();
+            var userId = httpContextAccessor?.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
 
             AppUser user = await userManager.FindByIdAsync(userId) ?? throw new UnauthorizedAccessException("Istifadeci tapilmadi");
             return user;
