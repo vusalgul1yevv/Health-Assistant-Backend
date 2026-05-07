@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InstaUp.Api/InstaUp.Api.csproj" />
+    <Project Path="src/InstaUp.Application/InstaUp.Application.csproj" />
+    <Project Path="src/InstaUp.Contracts/InstaUp.Contracts.csproj" />
+    <Project Path="src/InstaUp.Domain/InstaUp.Domain.csproj" />
+    <Project Path="src/InstaUp.Infrastructure/InstaUp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InstaUp.IntegrationTests/InstaUp.IntegrationTests.csproj" />
+    <Project Path="tests/InstaUp.UnitTests/InstaUp.UnitTests.csproj" />
+  </Folder>
+</Solution>

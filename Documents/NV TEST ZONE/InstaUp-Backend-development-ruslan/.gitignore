@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Environment
+.env
+appsettings.Local.json
+appsettings.Production.local.json
+
+# Docker
+.dockerignore
+
+# SQL
+*.mdf
+*.ldf
